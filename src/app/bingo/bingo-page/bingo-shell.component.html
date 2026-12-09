@@ -1,0 +1,97 @@
+<header class="top">
+  <h1>{{ config.config().event.title }}</h1>
+  <p class="date">{{ config.config().event.dateLabel }}</p>
+  <button
+    type="button"
+    class="drawer-toggle"
+    [attr.aria-expanded]="drawerOpen()"
+    aria-controls="bingo-side"
+    (click)="drawerOpen.set(!drawerOpen())"
+  >
+    <app-bingo-icon name="list" />
+    {{ 'bingo.recent.title' | translate }}
+  </button>
+</header>
+
+<div class="banners">
+  @if (state.saveFailed()) {
+    <div class="banner" role="alert">
+      @if (state.loadStatus() === 'future') {
+        <span>{{ 'bingo.banner.future' | translate }}</span>
+        <button type="button" (click)="downloadRaw()">
+          {{ 'bingo.banner.downloadRaw' | translate }}
+        </button>
+      } @else {
+        <span>{{ 'bingo.banner.notSaved' | translate }}</span>
+      }
+      <button type="button" (click)="downloadBackup()">
+        {{ 'bingo.banner.download' | translate }}
+      </button>
+    </div>
+  }
+  @if (state.loadStatus() === 'corrupt-reset' || state.loadStatus() === 'recovered') {
+    <div class="banner" role="alert">
+      <span>{{
+        (state.loadStatus() === 'recovered' ? 'bingo.banner.recovered' : 'bingo.banner.corrupt')
+          | translate
+      }}</span>
+      @if (state.corruptRaw()) {
+        <button type="button" (click)="downloadRaw()">
+          {{ 'bingo.banner.downloadRaw' | translate }}
+        </button>
+      }
+      <button type="button" (click)="state.dismissLoadWarning()">
+        {{ 'bingo.banner.dismiss' | translate }}
+      </button>
+    </div>
+  }
+  @if (game.lockedByOther()) {
+    <div class="banner" role="alert">
+      <span>{{ 'bingo.lock.message' | translate }}</span>
+      <button type="button" (click)="game.takeControl()">
+        {{ 'bingo.lock.takeControl' | translate }}
+      </button>
+    </div>
+  }
+</div>
+
+<div class="content" role="main">
+  <div id="bingo-side" class="side" [class.open]="drawerOpen()">
+    <app-bingo-pattern-card />
+    <app-bingo-recent-panel />
+    <button type="button" class="drawer-close" (click)="drawerOpen.set(false)">
+      {{ 'bingo.recent.close' | translate }}
+    </button>
+  </div>
+  <app-bingo-board />
+</div>
+
+<app-bingo-control-bar
+  [(popover)]="popover"
+  [fullscreen]="fullscreen()"
+  [fullscreenSupported]="fullscreenSupported"
+  [displayMode]="displayMode()"
+  (action)="onAction($event)"
+/>
+
+<div class="toast-region" role="status">
+  @if (toast(); as item) {
+    <div class="toast">
+      <span>{{ item.message }}</span>
+      @if (item.redo) {
+        <button type="button" (click)="redo()">{{ 'bingo.toast.redo' | translate }}</button>
+      }
+    </div>
+  }
+</div>
+
+<p class="sr-only" aria-live="polite" data-announcer>{{ announcement() }}</p>
+
+<app-bingo-reveal-overlay />
+
+@if (dialog() === 'reset') {
+  <app-bingo-reset-dialog (closed)="closeDialog()" />
+}
+@if (dialog() === 'settings') {
+  <app-bingo-settings-dialog (closed)="closeDialog()" />
+}

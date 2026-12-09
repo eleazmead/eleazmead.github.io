@@ -1,0 +1,196 @@
+dialog {
+  width: min(38rem, calc(100vw - 2rem));
+  max-height: 88vh;
+  margin: auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--bingo-control-border);
+  border-radius: 14px;
+  background: var(--bingo-surface);
+  color: var(--bingo-text);
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+  }
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+h2,
+h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+section {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--bingo-border);
+
+  &:last-of-type {
+    padding-bottom: 0;
+  }
+}
+
+summary {
+  min-height: 2.75rem;
+  align-content: center;
+  cursor: pointer;
+}
+
+details[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+textarea {
+  display: block;
+}
+
+p {
+  margin: 0 0 0.6rem;
+}
+
+.hint {
+  color: var(--bingo-text-muted);
+  font-size: 0.85rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+button,
+.file {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.9rem;
+  border: 1px solid var(--bingo-control-border);
+  border-radius: 8px;
+  background: var(--bingo-surface-2);
+  color: var(--bingo-text);
+  font: inherit;
+  cursor: pointer;
+
+  &.primary {
+    border-color: var(--bingo-accent-pink);
+    background: var(--bingo-accent-pink);
+    color: var(--bingo-on-accent);
+    font-weight: 500;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+.file {
+  position: relative;
+  overflow: hidden;
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--bingo-accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+label.check {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+
+  & + & {
+    margin-top: 0.5rem;
+  }
+
+  input[type='checkbox'] {
+    width: 1.15rem;
+    height: 1.15rem;
+    // Room for the focus ring inside the dialog's content edge.
+    margin-left: 0.2rem;
+    accent-color: var(--bingo-accent-pink);
+  }
+}
+
+label:not(.check, .file) input[type='text'] {
+  display: block;
+  margin: 0.5rem 0;
+}
+
+textarea,
+input[type='text'],
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--bingo-control-border);
+  border-radius: 8px;
+  background: var(--bingo-surface-2);
+  color: var(--bingo-text);
+  font: inherit;
+}
+
+// Native select arrows ignore padding, so the chevron is drawn here.
+select {
+  width: auto;
+  padding-right: 2.5rem;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--bingo-text) 50%),
+    linear-gradient(135deg, var(--bingo-text) 50%, transparent 50%);
+  background-position:
+    right 1.35rem center,
+    right 1rem center;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bingo-accent-gold);
+  color: var(--bingo-on-accent);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  vertical-align: middle;
+}
+
+.problems {
+  max-height: 10rem;
+  margin: 0.4rem 0;
+  padding-left: 1.2rem;
+  overflow-y: auto;
+  color: var(--bingo-accent-gold);
+  font-size: 0.85rem;
+}

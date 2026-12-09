@@ -6,6 +6,13 @@ import { GuestRow, RsvpRawPayload, RsvpSubmission } from './models/guest.model';
 import { buildEventString } from './utils/rsvp.utils';
 import { nowSGT } from './utils/date.utils';
 
+/** `token` and `expiresAt` let the admin tools prove a login to the backend without the password. */
+export interface AdminVerifyResponse {
+  authorized: boolean;
+  token?: string;
+  expiresAt?: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class SheetsService {
   private http = inject(HttpClient);
@@ -123,9 +130,9 @@ export class SheetsService {
     });
   }
 
-  verifyAdminPassword(passwordHash: string): Observable<{ authorized: boolean }> {
+  verifyAdminPassword(passwordHash: string): Observable<AdminVerifyResponse> {
     const body = JSON.stringify({ action: 'verifyAdmin', passwordHash });
-    return this.http.post<{ authorized: boolean }>(SHEETS_CONFIG.gasWebAppUrl, body, {
+    return this.http.post<AdminVerifyResponse>(SHEETS_CONFIG.gasWebAppUrl, body, {
       headers: { 'Content-Type': 'text/plain' },
     });
   }
@@ -172,6 +179,7 @@ export class SheetsService {
       userAgent: str(row[cols.userAgent]),
       imageUrl: str(row[cols.imageUrl]).trim(),
       imageCaption: str(row[cols.imageCaption]).trim(),
+      international: str(row[cols.international]).trim(),
     };
   }
 }

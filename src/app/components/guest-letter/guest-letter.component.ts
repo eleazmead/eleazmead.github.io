@@ -10,6 +10,7 @@ import { FadeUpDirective } from '../../shared/fade-up.directive';
 import { PolaroidPhotoComponent } from '../../shared/polaroid-photo/polaroid-photo.component';
 import { TranslatePipe } from '../../shared/translate.pipe';
 import { TranslationService } from '../../shared/translation.service';
+import { WeddingDayService } from '../../shared/wedding-day.service';
 import { cloudinaryResized } from '../../shared/utils/cloudinary.utils';
 
 // Matches the desktop layout breakpoint in guest-letter.component.scss.
@@ -30,6 +31,7 @@ export class GuestLetterComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly guestSearch = inject(GuestSearchService);
   private readonly ts = inject(TranslationService);
+  readonly isWeddingDay = inject(WeddingDayService).isWeddingDay;
 
   // Pre-rendered burnt paper (see CLAUDE.md): a live SVG filter made scrolling laggy on iOS.
   readonly paperImage = 'letter/burnt-paper.webp';

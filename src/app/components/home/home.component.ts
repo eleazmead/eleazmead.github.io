@@ -15,6 +15,7 @@ import { ExportInvitationComponent } from '../export-invitation/export-invitatio
 import { MadeWithLoveComponent } from '../made-with-love/made-with-love.component';
 import { FooterComponent } from '../footer/footer.component';
 import { LanguageToggleComponent } from '../../shared/language-toggle/language-toggle.component';
+import { injectIsInternationalGuest } from '../../shared/international-guest';
 
 @Component({
   selector: 'app-home',
@@ -48,6 +49,7 @@ export class HomeComponent {
     /FBAN|FBAV|FBIOS|FBSS|Instagram|MessengerForiOS/i.test(navigator.userAgent),
   );
   readonly bannerDismissed = signal(false);
+  readonly isInternational = injectIsInternationalGuest();
 
   dismissBanner(): void {
     this.bannerDismissed.set(true);

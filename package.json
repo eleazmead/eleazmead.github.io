@@ -14,7 +14,8 @@
     "build:staging": "ng build --configuration staging",
     "build:production": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "validate:bingo": "ng test --watch=false --include=src/app/bingo/config/bingo-config.spec.ts"
   },
   "private": true,
   "packageManager": "npm@10.9.8",

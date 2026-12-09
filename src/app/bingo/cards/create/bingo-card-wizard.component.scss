@@ -1,0 +1,646 @@
+:host {
+  display: block;
+}
+
+.bc {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  color: #e8e8e8;
+  font-family: 'Jost', sans-serif;
+}
+
+.bc__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.bc__title {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bc__subtitle {
+  margin-top: 0.25rem;
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.bc__top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bc__icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.bc__btn {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e8e8e8;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &--ghost {
+    border-color: #444;
+    color: #aaa;
+
+    &:hover:not(:disabled) {
+      border-color: #888;
+      color: #e8e8e8;
+    }
+  }
+
+  &--primary {
+    background: #e8c4b8;
+    color: #1a1a1a;
+
+    &:hover:not(:disabled) {
+      background: #d4a99e;
+    }
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e9d5a8;
+    outline-offset: 2px;
+  }
+}
+
+.bc__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.bc__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #333;
+  background: #161616;
+  color: #999;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+
+  &--active {
+    border-color: #e8c4b8;
+    color: #e8e8e8;
+  }
+
+  &--done .bc__step-num {
+    background: #e8c4b8;
+    color: #1a1a1a;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e9d5a8;
+    outline-offset: 2px;
+  }
+}
+
+.bc__step-num {
+  display: inline-grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #2a2a2a;
+  font-size: 0.7rem;
+}
+
+.bc__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .bc__layout {
+    grid-template-columns: minmax(340px, 480px) minmax(0, 1fr);
+  }
+
+  .bc__preview {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.bc__panel,
+.bc__preview {
+  padding: 1.25rem;
+  border: 1px solid #2a2a2a;
+  background: #141414;
+}
+
+.bc__h {
+  margin: 1.25rem 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8c4b8;
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.bc__help,
+small {
+  display: block;
+  margin: 0.25rem 0 0.6rem;
+  color: #888;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #e9d5a8;
+  font-size: 0.8rem;
+}
+
+.bc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.8rem;
+  color: #bbb;
+
+  &--grow {
+    flex: 1;
+    min-width: 7rem;
+  }
+}
+
+input[type='text'],
+input[type='number'],
+select {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #333;
+  background: #1c1c1c;
+  color: #e8e8e8;
+  font: inherit;
+  font-size: 0.9rem;
+
+  &:focus-visible {
+    outline: 2px solid #e9d5a8;
+    outline-offset: 1px;
+  }
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: #e8c4b8;
+}
+
+.bc__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+
+  // The row spaces itself: a field's own margin would lift its input above a button beside it.
+  .bc__field {
+    margin-bottom: 0;
+  }
+}
+
+.bc__check,
+.bc__radios label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  font-size: 0.85rem;
+  color: #ddd;
+}
+
+.bc__radios {
+  border: 0;
+  padding: 0;
+
+  legend {
+    margin-bottom: 0.2rem;
+    color: #bbb;
+    font-size: 0.8rem;
+  }
+}
+
+.bc__file {
+  position: relative;
+  overflow: hidden;
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:focus-within {
+    outline: 2px solid #e9d5a8;
+    outline-offset: 2px;
+  }
+}
+
+.bc__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #2a2a2a;
+}
+
+.bc__note {
+  margin: 0.8rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #3a3a3a;
+  background: #1a1a1a;
+  color: #ddd;
+  font-size: 0.85rem;
+  line-height: 1.4;
+
+  &--error {
+    border-color: #7a3a3a;
+    color: #f0a0a0;
+  }
+
+  &--warn {
+    border-color: #6f5c4f;
+    color: #e9d5a8;
+  }
+}
+
+.summary p {
+  margin: 0.25rem 0;
+  color: #ccc;
+  font-size: 0.85rem;
+}
+
+// Free slot designer
+.freegrid {
+  display: grid;
+  max-width: 22rem;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.freegrid__letter {
+  color: #e8c4b8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.freegrid__cell {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1;
+  min-height: 2.75rem;
+  place-items: center;
+  border: 1px solid #333;
+  background: #1c1c1c;
+  color: #e8e8e8;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #666;
+  }
+
+  &--target {
+    border-style: dashed;
+    border-color: #e8c4b8;
+  }
+
+  &--free {
+    border-color: #e8c4b8;
+    background: #e8c4b8;
+    color: #1a1a1a;
+    cursor: grab;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e9d5a8;
+    outline-offset: 2px;
+  }
+}
+
+.freegrid__label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  padding: 0 0.15rem;
+}
+
+// Templates and colours
+.templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.template {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: #bbb;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+
+  &--on {
+    border-color: #e8c4b8;
+    color: #e8e8e8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e9d5a8;
+    outline-offset: 2px;
+  }
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: #ccc;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #777;
+  }
+}
+
+.preset__dots {
+  display: inline-flex;
+
+  i {
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-left: -0.2rem;
+    border: 1px solid #555;
+    border-radius: 50%;
+
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+
+.color {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: #bbb;
+}
+
+.color__inputs {
+  display: flex;
+  gap: 0.4rem;
+
+  input[type='color'] {
+    width: 2.75rem;
+    height: 2.5rem;
+    padding: 0.15rem;
+    border: 1px solid #333;
+    background: #1c1c1c;
+    cursor: pointer;
+  }
+}
+
+.color__hex {
+  width: 100%;
+  min-width: 0;
+  font-family: ui-monospace, monospace;
+
+  &--invalid {
+    border-color: #c25555;
+  }
+}
+
+.upload {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #2a2a2a;
+}
+
+.upload__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.upload__thumb {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #333;
+  background-color: #fff;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+// Preview
+.bc__preview {
+  overflow: hidden;
+}
+
+.bc__page,
+.bc__shadow {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+.bc__page {
+  margin-bottom: 0.25rem;
+}
+
+// The full-size sheets stay off screen (they must be laid out for the PDF) and take over
+// the page when printing.
+.bc__print {
+  position: absolute;
+  top: 0;
+  left: -99999px;
+}
+
+@media print {
+  :host,
+  .bc {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .bc__layout {
+    display: block;
+  }
+
+  .bc__print {
+    position: static;
+  }
+}
+
+.qrstyles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.qrstyles__code {
+  width: 4.5rem;
+  height: 4.5rem;
+  background-size: contain;
+}
+
+// A heading with an info button beside it. The row takes over the heading's spacing.
+.bc__h-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.4rem 0 0.7rem;
+
+  .bc__h {
+    margin: 0;
+  }
+}
+
+.info__button {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #8a7a72;
+  border-radius: 50%;
+  background: transparent;
+  color: #e0c4b8;
+  font:
+    italic 600 0.75rem/1 Georgia,
+    serif;
+  cursor: help;
+}
+
+// Anchored to the row, not the button, so it never runs off a narrow screen.
+.info__tip {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 20;
+  width: min(22rem, 100%);
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #4a423e;
+  background: #232020;
+  color: #e8e8e8;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s;
+}
+
+.info:hover .info__tip,
+.info:focus-within .info__tip {
+  visibility: visible;
+  opacity: 1;
+}
+
+// Controls that sit straight in the panel need their own breathing room from what follows.
+.bc__panel > .bc__check,
+.bc__panel > .bc__btn,
+.bc__panel > .colors {
+  margin-bottom: 0.9rem;
+}
+
+// Our own chevron: the native one sits flush against the right edge.
+.bc__field select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #e8e8e8 50%),
+    linear-gradient(135deg, #e8e8e8 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.15rem) 50%,
+    calc(100% - 0.85rem) 50%;
+  background-repeat: no-repeat;
+  background-size: 0.3rem 0.3rem;
+}

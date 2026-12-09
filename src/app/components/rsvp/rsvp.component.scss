@@ -30,6 +30,11 @@
   strong {
     font-weight: 800;
   }
+
+  // Local guests have no note under the deadline.
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .rsvp__note-body {

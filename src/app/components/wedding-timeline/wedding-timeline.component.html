@@ -6,13 +6,18 @@
     </div>
 
     <ol class="wedding-timeline__list">
-      @for (eventId of eventIds; track eventId) {
-        <li class="wedding-timeline__event" appFadeUp>
+      @for (eventId of eventIds; track eventId; let i = $index) {
+        <li
+          class="wedding-timeline__event"
+          [class.wedding-timeline__event--past]="stateOf(i) === 'past'"
+          [class.wedding-timeline__event--live]="stateOf(i) === 'live'"
+          appFadeUp
+        >
           <time class="wedding-timeline__time">{{ textKey(eventId, 'time') | translate }}</time>
           <div class="wedding-timeline__copy">
             <h3 class="wedding-timeline__title">{{ textKey(eventId, 'title') | translate }}</h3>
             <p class="wedding-timeline__description">
-              {{ textKey(eventId, 'description') | translate }}
+              {{ descriptionKey(eventId) | translate }}
             </p>
           </div>
         </li>

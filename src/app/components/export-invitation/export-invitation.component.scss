@@ -809,21 +809,24 @@
   color: var(--color-muted);
 }
 
+// One card per guest (PayNow for local, BDO for international).
 .export-qa-list__gift-options {
   display: flex;
   justify-content: center;
-  gap: 2.5rem;
-  margin-top: 0.85rem;
+  margin-top: 1.8rem;
 }
 
 .export-qa-list__gift-option {
-  flex: 1;
-  max-width: 16rem;
+  flex: 0 0 34rem;
+  padding: 1.8rem 1.5rem;
+  border: 1px solid rgba(184, 149, 126, 0.3);
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.7);
   text-align: center;
 
   h4 {
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 1.4rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-primary);
@@ -832,9 +835,33 @@
 
   p {
     font-family: var(--font-body);
-    font-size: 1.05rem;
+    font-size: 1.35rem;
     color: var(--color-muted);
     margin-top: 0.7rem;
+  }
+}
+
+// International guests get one more question, so the card is tighter to avoid scaling the page text down.
+.export-qa-list--compact {
+  .export-qa-list__gift-options {
+    margin-top: 0.85rem;
+  }
+
+  .export-qa-list__gift-option {
+    padding: 0.8rem 1.5rem;
+
+    h4 {
+      font-size: 1.1rem;
+    }
+
+    p {
+      font-size: 1.15rem;
+    }
+  }
+
+  .export-qa-list__qr {
+    width: 12rem;
+    height: 12rem;
   }
 }
 
@@ -842,8 +869,8 @@
 // - a QR code needs real pixel density to scan reliably, especially once
 // downscaled from the source html2canvas capture into a shared JPEG/PDF.
 .export-qa-list__qr {
-  width: 12rem;
-  height: 12rem;
+  width: 18rem;
+  height: 18rem;
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;

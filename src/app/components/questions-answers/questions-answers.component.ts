@@ -1,6 +1,15 @@
-import { AfterViewInit, Component, ElementRef, HostListener, inject, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { APP_CONFIG } from '../../config/app.config';
 import { FadeUpDirective } from '../../shared/fade-up.directive';
+import { injectIsInternationalGuest, visibleQaItems } from '../../shared/international-guest';
 import { TranslatePipe } from '../../shared/translate.pipe';
 
 type QuestionAnswerId = (typeof APP_CONFIG.questionsAndAnswers.items)[number];
@@ -18,7 +27,10 @@ const HASH_SCROLL_ALIGNMENT_DELAYS_MS = [0, 250, 750] as const;
 export class QuestionsAnswersComponent implements AfterViewInit {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
 
-  readonly itemIds = APP_CONFIG.questionsAndAnswers.items;
+  readonly isInternational = injectIsInternationalGuest();
+  readonly itemIds = computed(() =>
+    visibleQaItems(APP_CONFIG.questionsAndAnswers.items, this.isInternational()),
+  );
   readonly giftDetails = APP_CONFIG.questionsAndAnswers.giftBlessing;
   readonly failedGiftQrCodes = signal<Set<GiftQrCodeId>>(new Set());
 

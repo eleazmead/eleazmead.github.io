@@ -1,34 +1,7 @@
 <div class="admin">
   @if (!authenticated()) {
-    <!-- Login gate -->
-    <div class="admin__login">
-      <h1 class="admin__login-title">{{ 'admin.loginTitle' | translate }}</h1>
-      <p class="admin__login-sub">
-        {{ 'couple.name1' | translate }} &amp; {{ 'couple.name2' | translate }} ·
-        {{ 'couple.weddingDate' | translate }}
-      </p>
-      <div class="admin__login-form">
-        <input
-          class="admin__login-input"
-          type="password"
-          [placeholder]="'admin.passwordPlaceholder' | translate"
-          [value]="passwordInput()"
-          (input)="onPasswordChange($any($event.target).value)"
-          (keydown.enter)="login()"
-          autocomplete="current-password"
-        />
-        <button class="admin__login-btn" type="button" (click)="login()" [disabled]="loggingIn()">
-          @if (loggingIn()) {
-            <span class="admin__login-spinner"></span>
-          } @else {
-            {{ 'admin.signIn' | translate }}
-          }
-        </button>
-      </div>
-      @if (loginError()) {
-        <p class="admin__login-error">{{ loginError() }}</p>
-      }
-    </div>
+    <!-- Login gate (shared with /bingo/create) -->
+    <app-admin-login (signedIn)="fetchGuests()" />
   } @else {
     <!-- Admin dashboard -->
     <header class="admin__header">
@@ -40,6 +13,13 @@
         </p>
       </div>
       <div class="admin__header-actions">
+        <a class="admin__btn admin__btn--ghost" routerLink="/bingo/create">
+          <svg class="admin__btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+          </svg>
+          {{ 'admin.bingoCards' | translate }}
+        </a>
         <button class="admin__btn admin__btn--ghost" type="button" (click)="logout()">
           <svg class="admin__btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>

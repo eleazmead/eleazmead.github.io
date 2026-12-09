@@ -26,6 +26,11 @@ import {
   GuestSearchService,
   shouldShowGuestLetterForMatch,
 } from '../../shared/guest-search.service';
+import {
+  isInternationalGuest,
+  timelineDescriptionKey,
+  visibleQaItems,
+} from '../../shared/international-guest';
 import { InvitationExportService } from '../../shared/invitation-export.service';
 import { RsvpDeadlineService } from '../../shared/rsvp-deadline.service';
 import { StoryManifestEntry, groupStoryPhotosByPrefix } from '../../shared/utils/story-photo.utils';
@@ -99,7 +104,6 @@ export class ExportInvitationComponent implements OnInit {
     (item) => item.id === APP_CONFIG.exportInvitation.coverStoryItemId,
   )!;
   readonly timelineEventIds = WEDDING_TIMELINE_EVENT_IDS;
-  readonly qaItemIds = APP_CONFIG.questionsAndAnswers.items;
   readonly attireGuideImage = APP_CONFIG.assets.attireGuideImage;
   readonly attireImageFailed = signal(false);
   readonly giftDetails = APP_CONFIG.questionsAndAnswers.giftBlessing;
@@ -133,6 +137,11 @@ export class ExportInvitationComponent implements OnInit {
     if (!row || !field) return false;
     return shouldShowGuestLetterForMatch({ row, matchedField: field, matchedName: '' });
   });
+
+  readonly isInternational = computed(() => isInternationalGuest(this.matchedRow()));
+  readonly qaItemIds = computed(() =>
+    visibleQaItems(APP_CONFIG.questionsAndAnswers.items, this.isInternational()),
+  );
 
   readonly letterRow = computed(() => this.matchedRow());
   readonly letterPhotoUrl = computed(() => {
@@ -231,10 +240,11 @@ export class ExportInvitationComponent implements OnInit {
     return `ourStory.timeline.${itemId}.${field}`;
   }
 
-  timelineTextKey(
-    eventId: WeddingTimelineEventId,
-    field: 'time' | 'title' | 'description',
-  ): string {
+  timelineDescription(eventId: WeddingTimelineEventId): string {
+    return timelineDescriptionKey(eventId, this.isInternational());
+  }
+
+  timelineTextKey(eventId: WeddingTimelineEventId, field: 'time' | 'title'): string {
     return `weddingTimeline.events.${eventId}.${field}`;
   }
 

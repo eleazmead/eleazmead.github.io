@@ -41,6 +41,10 @@ jobs:
           cp src/environments/environment.ts.example src/environments/environment.ts
           cp src/environments/environment.staging.ts.example src/environments/environment.staging.ts
 
+      - name: Validate bingo words (pull request)
+        if: github.event_name == 'pull_request'
+        run: npm run validate:bingo
+
       - name: Build (development / pull request)
         if: github.event_name == 'pull_request'
         run: npm run build -- --configuration development
@@ -51,6 +55,10 @@ jobs:
           cp src/environments/environment.ts.example src/environments/environment.ts
           cp src/environments/environment.staging.ts.example src/environments/environment.staging.ts
 
+
+      - name: Validate bingo words (main branch)
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: npm run validate:bingo
 
       - name: Compute build number
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')

@@ -1,0 +1,29 @@
+<div class="admin-login">
+  <h1 class="admin-login__title">{{ titleKey() | translate }}</h1>
+  <p class="admin-login__sub">
+    {{ 'couple.name1' | translate }} &amp; {{ 'couple.name2' | translate }} ·
+    {{ 'couple.weddingDate' | translate }}
+  </p>
+  <div class="admin-login__form">
+    <input
+      class="admin-login__input"
+      type="password"
+      [placeholder]="'admin.passwordPlaceholder' | translate"
+      [attr.aria-label]="'admin.passwordPlaceholder' | translate"
+      [value]="password()"
+      (input)="onInput($any($event.target).value)"
+      (keydown.enter)="submit()"
+      autocomplete="current-password"
+    />
+    <button class="admin-login__btn" type="button" (click)="submit()" [disabled]="busy()">
+      @if (busy()) {
+        <span class="admin-login__spinner"></span>
+      } @else {
+        {{ 'admin.signIn' | translate }}
+      }
+    </button>
+  </div>
+  @if (error()) {
+    <p class="admin-login__error" role="alert">{{ error() }}</p>
+  }
+</div>

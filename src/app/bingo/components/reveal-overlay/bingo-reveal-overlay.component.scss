@@ -1,0 +1,183 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: block;
+  pointer-events: none;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 5, 0.9);
+  animation: fade 0.25s ease both;
+  transition: opacity 0.6s ease;
+
+  &.leaving {
+    opacity: 0;
+  }
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // Keep the card clear of the control bar, which sits above the scrim.
+  padding: 1.5vh 1.5vw calc(var(--bingo-bar-height, 0px) + 1.5vh);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  width: min(90vw, 110rem);
+  max-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vh;
+  padding: 4.5vh 3vw 3vh;
+  border: 3px solid var(--bingo-accent-gold);
+  border-radius: 28px;
+  background: var(--bingo-surface);
+  box-shadow: 0 0 80px rgba(233, 213, 168, 0.45);
+  will-change: transform;
+  animation: arrive 0.35s ease both;
+}
+
+.timer {
+  position: absolute;
+  top: 10px;
+  right: 28px;
+  left: 28px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(233, 213, 168, 0.2);
+
+  &.leaving {
+    visibility: hidden;
+  }
+}
+
+.hint {
+  position: absolute;
+  top: 1.2vh;
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: var(--bingo-accent-gold);
+  font-size: clamp(0.8rem, 2.2vh, 1.15rem);
+  letter-spacing: 0.04em;
+  text-align: center;
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+.timer-fill {
+  display: block;
+  height: 100%;
+  background: var(--bingo-accent-gold);
+  transform-origin: left;
+  animation: drain linear both;
+}
+
+.ball {
+  display: flex;
+  width: min(22vh, 40vw);
+  aspect-ratio: 1;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4d5da, var(--bingo-accent-pink) 62%, #b87983);
+  color: var(--bingo-on-accent);
+  font-size: min(11vh, 20vw);
+  font-weight: 500;
+  line-height: 1;
+  animation: pulse 1.6s ease-in-out infinite;
+
+  .letter {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.42em;
+  }
+
+  .number {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.word {
+  display: block;
+  width: 100%;
+  color: #fffaf3;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28vh;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+.clue {
+  display: -webkit-box;
+  max-width: 80%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  color: var(--bingo-accent-gold);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3.6vh, 2.2rem);
+  font-style: italic;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ball,
+  .hint {
+    animation: none;
+  }
+
+  .card {
+    animation-name: fade;
+  }
+}

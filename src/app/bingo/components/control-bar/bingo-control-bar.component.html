@@ -1,0 +1,302 @@
+<div class="bar" [class.collapsed]="collapsed()">
+  <button
+    type="button"
+    class="draw"
+    data-tip="draw"
+    data-tip-title="bingo.draw"
+    data-tip-key="Space"
+    [disabled]="!game.canDraw() && !game.waiting()"
+    [attr.aria-busy]="game.busy() && !game.waiting()"
+    (click)="draw()"
+  >
+    <app-bingo-icon name="draw" [class.spin]="game.busy() && !game.waiting()" />
+    <span>{{
+      (game.waiting() ? 'bingo.continue' : game.busy() ? 'bingo.drawing' : 'bingo.draw') | translate
+    }}</span>
+  </button>
+
+  <button
+    type="button"
+    class="collapse"
+    [attr.aria-expanded]="!collapsed()"
+    (click)="collapsed.set(!collapsed())"
+  >
+    {{ (collapsed() ? 'bingo.moreControls' : 'bingo.fewerControls') | translate }}
+  </button>
+
+  <div class="group auto">
+    <button
+      type="button"
+      class="icon auto-toggle"
+      data-tip="auto"
+      [attr.data-tip-title]="game.autoRunning() ? 'bingo.autoPause' : 'bingo.autoStart'"
+      data-tip-key="A"
+      [attr.aria-pressed]="game.autoRunning()"
+      [attr.aria-label]="(game.autoRunning() ? 'bingo.autoPause' : 'bingo.autoStart') | translate"
+      [disabled]="!game.autoRunning() && (state.complete() || game.lockedByOther())"
+      (click)="game.toggleAuto()"
+    >
+      <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+        <circle
+          cx="18"
+          cy="18"
+          r="16"
+          pathLength="1"
+          [style.stroke-dashoffset]="1 - remainingFraction()"
+        />
+      </svg>
+      <app-bingo-icon [name]="game.autoRunning() ? 'pause' : 'play'" />
+    </button>
+    @if (game.remainingMs() !== null) {
+      <span class="countdown" role="timer">{{
+        'bingo.nextIn' | translate | bingoFill: secondsLeft()
+      }}</span>
+    }
+    <input
+      #slider
+      type="range"
+      data-tip="delay"
+      data-tip-title="bingo.delay"
+      step="1"
+      [min]="delayMin"
+      [max]="delayMax"
+      [value]="state.settings().autoDelaySec"
+      [attr.aria-label]="'bingo.delay' | translate"
+      (input)="setDelay(slider)"
+    />
+    <input
+      #box
+      type="number"
+      data-tip="delay"
+      data-tip-title="bingo.delay"
+      inputmode="numeric"
+      step="1"
+      [min]="delayMin"
+      [max]="delayMax"
+      [value]="state.settings().autoDelaySec"
+      [attr.aria-label]="'bingo.delay' | translate"
+      (change)="settleDelay(box)"
+    />
+    <span class="unit" aria-hidden="true">{{ 'bingo.secondsUnit' | translate }}</span>
+  </div>
+
+  <div class="group" data-popover>
+    <button
+      type="button"
+      class="icon"
+      [attr.aria-label]="'bingo.revealTime' | translate"
+      [attr.aria-expanded]="popover() === 'reveal'"
+      data-tip="reveal"
+      data-tip-title="bingo.revealTime"
+      (click)="toggle('reveal')"
+    >
+      <app-bingo-icon name="stopwatch" />
+    </button>
+    @if (popover() === 'reveal') {
+      <div
+        class="popover segmented"
+        role="group"
+        [attr.aria-label]="'bingo.revealTime' | translate"
+      >
+        @for (seconds of revealOptions; track seconds) {
+          <button
+            type="button"
+            [attr.aria-pressed]="state.settings().revealSec === seconds"
+            [title]="seconds === manualReveal ? ('bingo.revealManualHint' | translate) : ''"
+            (click)="setReveal(seconds)"
+          >
+            @if (seconds === manualReveal) {
+              {{ 'bingo.revealManual' | translate }}
+            } @else {
+              {{ 'bingo.seconds' | translate | bingoFill: seconds.toFixed(1) }}
+            }
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="group segmented layouts" role="group" [attr.aria-label]="'bingo.layout' | translate">
+    @for (layout of layouts; track layout) {
+      <button
+        type="button"
+        class="icon"
+        [attr.aria-pressed]="state.settings().layout === layout"
+        [attr.aria-label]="'bingo.layouts.' + layout | translate"
+        [attr.data-tip]="'layouts.' + layout"
+        [attr.data-tip-title]="'bingo.layouts.' + layout"
+        data-tip-key="L"
+        (click)="state.updateSettings({ layout })"
+      >
+        <app-bingo-icon [name]="layout" />
+      </button>
+    }
+  </div>
+
+  <div class="group" data-popover>
+    <button
+      type="button"
+      class="icon"
+      [attr.aria-label]="'bingo.pattern' | translate"
+      [attr.aria-expanded]="popover() === 'pattern'"
+      data-tip="pattern"
+      data-tip-title="bingo.pattern"
+      data-tip-key="P"
+      (click)="toggle('pattern')"
+    >
+      <app-bingo-icon name="heart" />
+    </button>
+    @if (popover() === 'pattern') {
+      <div class="popover patterns" role="group" [attr.aria-label]="'bingo.pattern' | translate">
+        @for (pattern of patterns; track pattern.id) {
+          <button
+            type="button"
+            [attr.aria-pressed]="state.settings().pattern === pattern.id"
+            (click)="setPattern(pattern.id)"
+          >
+            <app-bingo-pattern-grid [pattern]="pattern.id" />
+            <span>{{ 'bingo.patterns.' + pattern.id | translate }}</span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="group">
+    <button
+      type="button"
+      class="icon"
+      data-action="undo"
+      data-tip="undo"
+      data-tip-title="bingo.undo"
+      data-tip-key="U"
+      [attr.aria-label]="'bingo.undo' | translate"
+      [disabled]="!state.lastDraw()"
+      (click)="action.emit('undo')"
+    >
+      <app-bingo-icon name="undo" />
+    </button>
+    <button
+      type="button"
+      class="icon"
+      data-action="reset"
+      data-tip="reset"
+      data-tip-title="bingo.reset"
+      [attr.aria-label]="'bingo.reset' | translate"
+      (click)="action.emit('reset')"
+    >
+      <app-bingo-icon name="reset" />
+    </button>
+    <button
+      type="button"
+      class="icon"
+      [attr.aria-label]="
+        (state.settings().soundOn ? 'bingo.soundOff' : 'bingo.soundOn') | translate
+      "
+      (click)="toggleSound()"
+      data-tip="sound"
+      [attr.data-tip-title]="state.settings().soundOn ? 'bingo.soundOff' : 'bingo.soundOn'"
+    >
+      <app-bingo-icon [name]="state.settings().soundOn ? 'soundOn' : 'soundOff'" />
+    </button>
+    <button
+      type="button"
+      class="icon"
+      [attr.aria-pressed]="displayMode()"
+      data-tip="display"
+      [attr.data-tip-title]="displayMode() ? 'bingo.displayOff' : 'bingo.displayOn'"
+      [attr.aria-label]="(displayMode() ? 'bingo.displayOff' : 'bingo.displayOn') | translate"
+      (click)="action.emit('display')"
+    >
+      <app-bingo-icon name="display" />
+    </button>
+    @if (fullscreenSupported()) {
+      <button
+        type="button"
+        class="icon"
+        [attr.aria-label]="
+          (fullscreen() ? 'bingo.fullscreenExit' : 'bingo.fullscreenEnter') | translate
+        "
+        (click)="action.emit('fullscreen')"
+        data-tip="fullscreen"
+        [attr.data-tip-title]="fullscreen() ? 'bingo.fullscreenExit' : 'bingo.fullscreenEnter'"
+        data-tip-key="F"
+      >
+        <app-bingo-icon [name]="fullscreen() ? 'shrink' : 'fullscreen'" />
+      </button>
+    }
+    <button
+      type="button"
+      class="icon"
+      data-action="settings"
+      data-tip="settings"
+      data-tip-title="bingo.settings"
+      [attr.aria-label]="'bingo.settings' | translate"
+      (click)="action.emit('settings')"
+    >
+      <app-bingo-icon name="sliders" />
+    </button>
+  </div>
+
+  <div class="group" data-popover>
+    <button
+      type="button"
+      class="icon"
+      [attr.aria-label]="'bingo.help' | translate"
+      [attr.aria-expanded]="popover() === 'help'"
+      data-tip="help"
+      data-tip-title="bingo.help"
+      data-tip-key="?"
+      (click)="toggle('help')"
+    >
+      <app-bingo-icon name="help" />
+    </button>
+    @if (popover() === 'help') {
+      <div class="popover help">
+        <dl>
+          @for (shortcut of shortcuts; track shortcut.key) {
+            <div>
+              <dt>
+                <kbd>{{ shortcut.key }}</kbd>
+              </dt>
+              <dd>{{ 'bingo.keys.' + shortcut.label | translate }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+  </div>
+
+  <span
+    class="status"
+    role="status"
+    data-tip="status"
+    data-tip-title="bingo.tips.statusTitle"
+    [attr.data-status]="storage.status()"
+  >
+    @if (storage.status() === 'saved') {
+      <app-bingo-icon name="check" />
+      {{ 'bingo.saved' | translate }}
+    } @else {
+      {{ (storage.status() === 'saving' ? 'bingo.saving' : 'bingo.notSaved') | translate }}
+    }
+  </span>
+</div>
+
+@if (tip(); as info) {
+  <div
+    class="tip"
+    role="tooltip"
+    id="bingo-bar-tip"
+    [style.left.px]="info.left"
+    [style.bottom.px]="info.bottom"
+  >
+    <p class="tip-title">
+      <strong>{{ info.titleKey | translate }}</strong>
+      @if (info.shortcut) {
+        <kbd>{{ info.shortcut }}</kbd>
+      }
+    </p>
+    <p>{{ info.bodyKey | translate }}</p>
+  </div>
+}

@@ -39,13 +39,22 @@ export class SeoService {
     });
   }
 
+  private titleFor(path: string, values: string[]): string {
+    if (path === '/bingo') return this.ts.t('bingo.pageTitle');
+    if (path === '/bingo/create') return this.ts.t('bingoCards.pageTitle');
+    if (path.startsWith('/bingo/verify') || /^\/v\//i.test(path)) {
+      return this.ts.t('bingoCards.verify.pageTitle');
+    }
+    return this.fill(this.ts.t('seo.titleTemplate'), values);
+  }
+
   private updateTags(locale: string, path: string): void {
     const seo = APP_CONFIG.seo;
     const name1 = this.ts.t('couple.name1');
     const name2 = this.ts.t('couple.name2');
     const weddingDate = this.ts.t('couple.weddingDate');
 
-    const pageTitle = this.fill(this.ts.t('seo.titleTemplate'), [name1, name2, weddingDate]);
+    const pageTitle = this.titleFor(path, [name1, name2, weddingDate]);
     const description = this.fill(this.ts.t('seo.description'), [name1, name2, weddingDate]);
     const keywords = this.fill(this.ts.t('seo.keywords'), [name1, name2]);
 

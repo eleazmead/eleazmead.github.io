@@ -434,7 +434,7 @@
                     {{ timelineTextKey(eventId, 'title') | translate }}
                   </h3>
                   <p class="export-timeline-list__description">
-                    {{ timelineTextKey(eventId, 'description') | translate }}
+                    {{ timelineDescription(eventId) | translate }}
                   </p>
                 </div>
               </li>
@@ -498,44 +498,46 @@
         </div>
       </section>
 
-      <!-- Page 9: Where to Stay -->
-      <section
-        #pageEl
-        class="export-page export-page--stay"
-        [style.width.px]="pageWidth"
-        [style.height.px]="pageHeight"
-      >
-        <ng-container *ngTemplateOutlet="floralCorners" />
-        <ng-container
-          *ngTemplateOutlet="pageHeader; context: { title: 'whereToStay.heading', long: true }"
-        />
-        <div class="export-page__frame export-page__frame--stay">
-          <p class="export-stay__recommendation">
-            {{ 'whereToStay.recommendation.prefix' | translate
-            }}<strong>{{ 'whereToStay.recommendation.locations.bencoolen' | translate }}</strong
-            >{{ 'whereToStay.recommendation.afterBencoolen' | translate
-            }}<strong>{{ 'whereToStay.recommendation.locations.bugis' | translate }}</strong
-            >{{ 'whereToStay.recommendation.afterBugis' | translate
-            }}<strong>{{ 'whereToStay.recommendation.locations.cityHall' | translate }}</strong
-            >{{ 'whereToStay.recommendation.suffix' | translate }}
-          </p>
-          <div class="export-stay__groups export-fit">
-            @for (group of hotelGroups; track group.id) {
-              <div class="export-stay__group">
-                <h3 class="export-stay__subheading">
-                  {{ hotelGroupHeadingKey(group.id) | translate }}
-                </h3>
-                <ul class="export-stay__hotels">
-                  @for (hotel of group.hotels; track hotel) {
-                    <li>{{ hotelNameKey(group.id, hotel) | translate }}</li>
-                  }
-                </ul>
-              </div>
-            }
+      @if (isInternational()) {
+        <!-- Page 9: Where to Stay (international guests only) -->
+        <section
+          #pageEl
+          class="export-page export-page--stay"
+          [style.width.px]="pageWidth"
+          [style.height.px]="pageHeight"
+        >
+          <ng-container *ngTemplateOutlet="floralCorners" />
+          <ng-container
+            *ngTemplateOutlet="pageHeader; context: { title: 'whereToStay.heading', long: true }"
+          />
+          <div class="export-page__frame export-page__frame--stay">
+            <p class="export-stay__recommendation">
+              {{ 'whereToStay.recommendation.prefix' | translate
+              }}<strong>{{ 'whereToStay.recommendation.locations.bencoolen' | translate }}</strong
+              >{{ 'whereToStay.recommendation.afterBencoolen' | translate
+              }}<strong>{{ 'whereToStay.recommendation.locations.bugis' | translate }}</strong
+              >{{ 'whereToStay.recommendation.afterBugis' | translate
+              }}<strong>{{ 'whereToStay.recommendation.locations.cityHall' | translate }}</strong
+              >{{ 'whereToStay.recommendation.suffix' | translate }}
+            </p>
+            <div class="export-stay__groups export-fit">
+              @for (group of hotelGroups; track group.id) {
+                <div class="export-stay__group">
+                  <h3 class="export-stay__subheading">
+                    {{ hotelGroupHeadingKey(group.id) | translate }}
+                  </h3>
+                  <ul class="export-stay__hotels">
+                    @for (hotel of group.hotels; track hotel) {
+                      <li>{{ hotelNameKey(group.id, hotel) | translate }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+            <p class="export-stay__closing">{{ 'whereToStay.closing' | translate }}</p>
           </div>
-          <p class="export-stay__closing">{{ 'whereToStay.closing' | translate }}</p>
-        </div>
-      </section>
+        </section>
+      }
 
       <!-- Page 10: Q&A, all expanded, with gift QR codes -->
       <section
@@ -549,8 +551,11 @@
           *ngTemplateOutlet="pageHeader; context: { title: 'questionsAndAnswers.heading' }"
         />
         <div class="export-page__frame">
-          <div class="export-qa-list export-fit">
-            @for (itemId of qaItemIds; track itemId) {
+          <div
+            class="export-qa-list export-fit"
+            [class.export-qa-list--compact]="isInternational()"
+          >
+            @for (itemId of qaItemIds(); track itemId) {
               <div class="export-qa-list__item">
                 <h3 class="export-qa-list__question">
                   {{ qaTextKey(itemId, 'question') | translate }}
@@ -560,55 +565,59 @@
 
                 @if (isGiftBlessingItem(itemId)) {
                   <div class="export-qa-list__gift-options">
-                    <div class="export-qa-list__gift-option">
-                      <h4>
-                        {{
-                          'questionsAndAnswers.items.giftBlessing.philippinesHeaderLine1'
-                            | translate
-                        }}
-                        {{
-                          'questionsAndAnswers.items.giftBlessing.philippinesHeaderLine2'
-                            | translate
-                        }}
-                      </h4>
-                      @if (shouldShowGiftQrCode('philippines')) {
-                        <div
-                          class="export-qa-list__qr"
-                          role="img"
-                          [style.background-image]="
-                            'url(' + photoSrc(giftQrCodeUrl('philippines')) + ')'
-                          "
-                        ></div>
-                      }
-                      <p>
-                        {{ giftDetails.philippines.accountName }} ·
-                        {{ giftDetails.philippines.accountNumber }}
-                      </p>
-                    </div>
-
-                    <div class="export-qa-list__gift-option">
-                      <h4>
-                        {{
-                          'questionsAndAnswers.items.giftBlessing.singaporeHeaderLine1' | translate
-                        }}
-                        {{
-                          'questionsAndAnswers.items.giftBlessing.singaporeHeaderLine2' | translate
-                        }}
-                      </h4>
-                      @if (shouldShowGiftQrCode('singapore')) {
-                        <div
-                          class="export-qa-list__qr"
-                          role="img"
-                          [style.background-image]="
-                            'url(' + photoSrc(giftQrCodeUrl('singapore')) + ')'
-                          "
-                        ></div>
-                      }
-                      <p>
-                        {{ giftDetails.singapore.accountName }} ·
-                        {{ giftDetails.singapore.mobileNumber }}
-                      </p>
-                    </div>
+                    @if (isInternational()) {
+                      <div class="export-qa-list__gift-option">
+                        <h4>
+                          {{
+                            'questionsAndAnswers.items.giftBlessing.philippinesHeaderLine1'
+                              | translate
+                          }}
+                          {{
+                            'questionsAndAnswers.items.giftBlessing.philippinesHeaderLine2'
+                              | translate
+                          }}
+                        </h4>
+                        @if (shouldShowGiftQrCode('philippines')) {
+                          <div
+                            class="export-qa-list__qr"
+                            role="img"
+                            [style.background-image]="
+                              'url(' + photoSrc(giftQrCodeUrl('philippines')) + ')'
+                            "
+                          ></div>
+                        }
+                        <p>
+                          {{ giftDetails.philippines.accountName }} ·
+                          {{ giftDetails.philippines.accountNumber }}
+                        </p>
+                      </div>
+                    } @else {
+                      <div class="export-qa-list__gift-option">
+                        <h4>
+                          {{
+                            'questionsAndAnswers.items.giftBlessing.singaporeHeaderLine1'
+                              | translate
+                          }}
+                          {{
+                            'questionsAndAnswers.items.giftBlessing.singaporeHeaderLine2'
+                              | translate
+                          }}
+                        </h4>
+                        @if (shouldShowGiftQrCode('singapore')) {
+                          <div
+                            class="export-qa-list__qr"
+                            role="img"
+                            [style.background-image]="
+                              'url(' + photoSrc(giftQrCodeUrl('singapore')) + ')'
+                            "
+                          ></div>
+                        }
+                        <p>
+                          {{ giftDetails.singapore.accountName }} ·
+                          {{ giftDetails.singapore.mobileNumber }}
+                        </p>
+                      </div>
+                    }
                   </div>
                 }
               </div>

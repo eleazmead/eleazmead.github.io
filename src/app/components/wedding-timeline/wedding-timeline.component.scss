@@ -141,3 +141,35 @@
     border-left: 0;
   }
 }
+
+// Wedding day states: past events fade, the current event strobes a muted brick-rose dot.
+.wedding-timeline__event--past {
+  opacity: 0.45;
+}
+
+.wedding-timeline__event--live {
+  &::before {
+    background: #a8474f;
+    animation: timelineLive 1.4s ease-in-out infinite;
+  }
+
+  .wedding-timeline__title {
+    color: #8c3a42;
+  }
+}
+
+@keyframes timelineLive {
+  0%,
+  100% {
+    box-shadow: 0 0 0 5px rgba(168, 71, 79, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(168, 71, 79, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-timeline__event--live::before {
+    animation: none;
+  }
+}

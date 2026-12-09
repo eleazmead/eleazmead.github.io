@@ -9,7 +9,9 @@
   <app-rsvp />
   <app-wedding-timeline />
   <app-what-to-wear />
-  <app-where-to-stay />
+  @if (isInternational()) {
+    <app-where-to-stay />
+  }
   <app-gift-registry />
   <app-questions-answers />
   <app-export-invitation />

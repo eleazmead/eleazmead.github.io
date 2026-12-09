@@ -249,7 +249,8 @@
       "break": {
         "time": "",
         "title": "Important Note",
-        "description": "May two and a half hours na free time between ceremony and dinner reception. Pwede kayong mag-relax, mamasyal nearby, or bumalik sa accommodation para mag-freshen up before the evening celebration."
+        "description": "May 2 hours and 30 minutes na free time between ceremony and dinner reception. Pwede kayong mag-relax, mamasyal nearby, or bumalik sa accommodation para mag-freshen up before the evening celebration.",
+        "descriptionLocal": "May 2 hours and 30 minutes na free time between ceremony and dinner reception. Feel free to spend this time as you wish, then join us para sa evening celebration."
       },
       "guestArrival": {
         "time": "6:00 PM",
@@ -319,7 +320,6 @@
       "comfort": {
         "heading": "For more comfort and convenience",
         "hotels": {
-          "lyfFunan": "lyf Funan Singapore",
           "carlton": "Carlton Hotel Singapore"
         }
       }
@@ -372,7 +372,6 @@
         "accountNameLabel": "ACCOUNT NAME",
         "accountNumberLabel": "ACCOUNT NUMBER",
         "mobileNumberLabel": "MOBILE NUMBER",
-        "or": "or",
         "bankTransfer": "Bank Transfer: Details available upon request.",
         "philippinesQrAlt": "BDO QR code para sa wedding gift details",
         "singaporeQrAlt": "PayNow QR code para sa wedding gift details",
@@ -380,7 +379,7 @@
       },
       "AccomRecommendations": {
         "question": "Saan ninyo suggest mag-stay?",
-        "answer": "We recommend staying around Bencoolen, Bugis, or City Hall, kasi convenient ang areas na ito between St. Joseph’s Church and our reception venue at The Fullerton Hotel. Good options include Hotel Mi Bencoolen, V Hotel Bencoolen, and ibis Singapore on Bencoolen for more budget-friendly stays, plus lyf Funan Singapore and Carlton Hotel Singapore for guests who prefer more comfort and convenience. These hotels are central, well-connected, and near public transport, food, and other amenities. Hindi kami ang mag-a-arrange ng accommodation, so we suggest comparing rates and booking early since prices and availability can change."
+        "answer": "We recommend staying around Bencoolen, Bugis, or City Hall, kasi convenient ang areas na ito between St. Joseph’s Church and our reception venue at The Fullerton Hotel. Good options include Hotel Mi Bencoolen, V Hotel Bencoolen, and ibis Singapore on Bencoolen for more budget-friendly stays, plus Carlton Hotel Singapore for guests who prefer more comfort and convenience. These hotels are central, well-connected, and near public transport, food, and other amenities. Hindi kami ang mag-a-arrange ng accommodation, so we suggest comparing rates and booking early since prices and availability can change."
       }
     }
   },
@@ -431,6 +430,7 @@
     "loginTitle": "Admin Access",
     "passwordPlaceholder": "Ilagay ang password",
     "signIn": "Sign in",
+    "bingoCards": "Mga bingo card",
     "loginError": "Maling password.",
     "loginNetworkError": "Hindi ma-abot ang server. Pakisubukang muli.",
     "logout": "Mag-log out",
@@ -476,5 +476,425 @@
     "noValue": "-",
     "exportSheetName": "RSVP",
     "exportFilenamePrefix": "EleazMeadRSVP"
+  },
+  "weddingDay": {
+    "todayDate": "Ngayon, {0}",
+    "ceremonyToday": "Seremonya ng Kasal na Misa ngayong 2:00 PM",
+    "receptionToday": "Hapunan ng Wedding Reception ngayong 6:00 PM",
+    "happeningNow": "Nangyayari ngayon",
+    "upNext": "Susunod",
+    "next": "Susunod:",
+    "where": "Saan:",
+    "seeTimeline": "Tingnan ang timeline ng kasal",
+    "afterMessage": "Mag-asawa na kami! Maraming salamat sa lahat ng pagmamahal at kabutihang ipinakita ninyo sa amin. Itatago namin ito sa aming mga puso habang sinisimulan namin ang aming paglalakbay nang magkasama.",
+    "afterDate": "16 Enero 2027",
+    "afterMessageAttended": "{0}, mag-asawa na kami! Maraming salamat sa personal na pagdalo at pagdiriwang kasama namin. Lalong naging espesyal ang araw namin dahil kayo ay naroon, at itatago namin ito sa aming mga puso habang sinisimulan ang aming paglalakbay nang magkasama.",
+    "afterMessageAbsent": "{0}, mag-asawa na kami! Maraming salamat sa inyong suporta at pag-alala sa amin, kahit malayo kayo. Naramdaman pa rin namin ang inyong pagmamahal, at itatago namin ito sa aming mga puso habang sinisimulan ang aming paglalakbay nang magkasama."
+  },
+  "bingoCards": {
+    "pageTitle": "Pag-imprenta ng Bingo Card",
+    "loginTitle": "Mga bingo card",
+    "title": "Pag-imprenta ng bingo card",
+    "subtitle": "Magdisenyo, mag-numero at mag-imprenta ng mga bingo card, bawat isa ay may sariling serial na maaaring suriin.",
+    "backToAdmin": "Bumalik sa admin",
+    "previous": "Bumalik",
+    "next": "Susunod",
+    "colorInvalid": "Maglagay ng kulay bilang #RRGGBB (halimbawa #b8957e).",
+    "steps": {
+      "cards": "Mga card",
+      "design": "Disenyo",
+      "paper": "Papel",
+      "print": "I-print"
+    },
+    "cards": {
+      "heading": "Ilang card",
+      "count": "Bilang ng natatanging card",
+      "countHelp": "Mula 1 hanggang {0}. May sariling numero at serial ang bawat card."
+    },
+    "free": {
+      "heading": "Libreng puwesto",
+      "help": "I-drag ang libreng puwesto sa anumang kahon, o i-click ang kahon. Walang numero ito.",
+      "text": "Teksto ng libreng puwesto",
+      "reset": "Gitna",
+      "cell": "Hilera {0}, haligi {1}"
+    },
+    "design": {
+      "template": "Disenyo",
+      "colors": "Mga kulay",
+      "text": "Teksto",
+      "headerText": "Teksto sa itaas",
+      "footerText": "Teksto sa ibaba",
+      "cellContent": "Ipinapakita sa bawat kahon",
+      "images": "Mga larawan",
+      "monogram": "Monogram o logo",
+      "monogramHelp": "Opsyonal. JPG, PNG o WebP, hanggang 8 MB. Pinakamaganda ang transparent na PNG.",
+      "chooseImage": "Pumili ng larawan",
+      "remove": "Alisin",
+      "corner": "Sulok",
+      "watermark": "Larawan sa likod",
+      "watermarkHelp": "Opsyonal. Malabo itong makikita sa likod ng mga numero.",
+      "opacity": "Lakas"
+    },
+    "qr": {
+      "infoLabel": "Para saan ang QR code",
+      "info": "Kapag na-scan gamit ang camera ng phone, magbubukas ang pahinang nagpapatunay na galing sa system ang card at ipinapakita ang mga numero nito. Madaling suriin ang nag-bingo nang hindi tina-type ang serial.",
+      "enable": "Lagyan ng QR code ang bawat card",
+      "heading": "QR code",
+      "styles": {
+        "classic": "Klasiko",
+        "pearls": "Perlas",
+        "flow": "Daloy",
+        "ribbon": "Laso",
+        "diamond": "Diyamante",
+        "hearts": "Puso"
+      },
+      "colors": {
+        "code": "Code",
+        "eyes": "Mata sa sulok",
+        "back": "Background"
+      },
+      "matchCard": "Itugma sa kulay ng card",
+      "lowContrast": "Maaaring hindi ma-scan ang mga kulay na ito. Gumamit ng madilim na code sa maliwanag na background.",
+      "small": "Ang QR code ay {0} mm lang kapag na-print at maaaring hindi ma-scan. Bawasan ang card sa bawat papel."
+    },
+    "templates": {
+      "lace": "Classic Lace",
+      "editorial": "Editorial",
+      "blush": "Blush Wash",
+      "frame": "Monogram Frame",
+      "noir": "Noir"
+    },
+    "presets": {
+      "site": "Kasal",
+      "blush": "Blush",
+      "mono": "Mono",
+      "noir": "Noir"
+    },
+    "colors": {
+      "ink": "Teksto at guhit",
+      "paper": "Likod ng card",
+      "accent": "Accent"
+    },
+    "cellContents": {
+      "both": "Numero at salita",
+      "number": "Numero lang",
+      "word": "Salita lang"
+    },
+    "corners": {
+      "top-left": "Itaas kaliwa",
+      "top-right": "Itaas kanan",
+      "bottom-left": "Ibaba kaliwa",
+      "bottom-right": "Ibaba kanan"
+    },
+    "imageErrors": {
+      "type": "Gumamit ng JPG, PNG o WebP na larawan.",
+      "size": "Lampas 8 MB ang larawang iyon.",
+      "unreadable": "Hindi mabasa ang larawang iyon."
+    },
+    "paper": {
+      "heading": "Papel at ayos",
+      "size": "Laki ng papel",
+      "orientation": "Oryentasyon",
+      "portrait": "Patayo",
+      "landscape": "Pahiga",
+      "perPage": "Card bawat papel",
+      "margin": "Margin ng pahina (mm)",
+      "gutter": "Pagitan ng mga card (mm)",
+      "cutGuides": "I-print ang gabay sa paggupit",
+      "cutHelp": "Dumadaan ang gabay sa gitna ng pagitan ng mga card at sa labas lang ng mga card sa gilid, kaya hindi tatama ang gupit sa gilid ng card.",
+      "layout": "{0} x {1} card bawat papel, bawat isa ay humigit-kumulang {2} x {3} mm.",
+      "pages": "{0} papel para sa {1} card.",
+      "unused": "{0} puwesto sa bawat buong papel ang mananatiling walang laman.",
+      "marginRaised": "Itinaas ang margin sa {0} mm para magkasya ang gabay sa paggupit.",
+      "small": "{0} mm lang ang mga kahon ng numero: mahirap basahin. Subukan ang mas kaunting card bawat papel o mas malaking papel."
+    },
+    "print": {
+      "heading": "Gumawa at mag-print",
+      "help": "Inilalabas ang mga serial kapag gumawa ka. Kapag binago ang disenyo o papel, pareho pa rin ang mga card.",
+      "generate": "Gumawa ng {0} card",
+      "regenerate": "Gumawa ng bagong card",
+      "generating": "Ginagawa",
+      "generated": "Nagawa ang {0} card sa {1} papel (batch {2}).",
+      "stale": "Nagbago ang bilang ng card o ang libreng puwesto. Gumawa muli para makapag-print.",
+      "firstSerial": "Unang serial:",
+      "verifyAt": "Maaaring suriin ng sinuman ang card sa:",
+      "print": "I-print",
+      "pdf": "I-save bilang PDF",
+      "quality": "Kalidad ng PDF",
+      "dpi": "{0} dpi",
+      "exporting": "Inihahanda ang pahina {0} ng {1}",
+      "printHelp": "Sa print dialog, piliin ang parehong laki ng papel, itakda ang margin sa None at ang scale sa 100%."
+    },
+    "preview": {
+      "heading": "Preview",
+      "sampleNote": "Sample na numero at serial. Ang totoo ay ilalabas kapag gumawa ka.",
+      "page": "Papel {0} ng {1}",
+      "limit": "Ipinapakita ang unang {0} ng {1} papel. Kasama ang lahat sa print at PDF."
+    },
+    "errors": {
+      "no-token": "Tinanggap ang password, pero lumang bersyon ang Apps Script at hindi ito nagbibigay ng session token. I-redeploy ang scripts/google-apps-script.js bilang BAGONG bersyon, saka mag-sign in muli.",
+      "signOut": "Mag-sign out",
+      "config": "Hindi makagawa ng card ang mga column ng bingo. Suriin ang bingo config file.",
+      "unauthorized": "Tapos na ang iyong admin session. Mag-sign in muli.",
+      "bad-request": "Tinanggihan ang kahilingan. Suriin ang bilang ng card.",
+      "unavailable": "Hindi maabot ang serial service. Suriin ang koneksyon at kung na-deploy ang pinakabagong Apps Script.",
+      "invalid-response": "Hindi inaasahan ang sagot ng serial service. Walang naimprenta.",
+      "export": "Hindi nagawa ang PDF. Subukan ang mas mababang kalidad o mas kaunting card."
+    },
+    "verify": {
+      "pageTitle": "Suriin ang bingo card",
+      "title": "Suriin ang bingo card",
+      "subtitle": "Ilagay ang serial number na nakaimprenta sa ibaba ng card.",
+      "serialLabel": "Serial number",
+      "check": "Suriin",
+      "checking": "Sinusuri",
+      "serial": "Serial",
+      "batch": "Batch",
+      "cardNumber": "Numero ng card",
+      "compare": "Ito ang card na kinabibilangan ng serial na iyon. Dapat tugma ang mga numero nito sa naimprentang card.",
+      "valid": {
+        "title": "Wastong card",
+        "body": "Inilabas ng sistemang ito ang serial na ito."
+      },
+      "invalid": {
+        "title": "Hindi wasto",
+        "body": "Hindi inilabas ng sistemang ito ang serial na ito. Maaaring kopya o binago ang card."
+      },
+      "malformed": {
+        "title": "Hindi serial",
+        "body": "Ganito ang itsura ng serial: EM-XXXX-XXXXX-XXXX-XXXX. Tingnan kung may mali sa pag-type."
+      },
+      "unavailable": {
+        "title": "Hindi masuri",
+        "body": "Hindi maabot ang verification service. Subukan muli sandali."
+      },
+      "layoutNote": "Payak na template lang ang layout at istilo sa ibaba, kaya maaaring iba ito sa naimprentang card. Pareho pa rin ang mga numero at salita sa bawat kahon ng card mismo, pati ang libreng kahon at serial.",
+      "sample": {
+        "title": "Sample na card",
+        "body": "Ito ay gawa-gawang card para subukan ang pahinang ito at ang laro. Hindi inilabas ng sistemang ito ang serial nito."
+      }
+    },
+    "header": {
+      "font": "Font ng header",
+      "weight": "Kapal ng header",
+      "size": "Laki ng header",
+      "templateDefault": "Ayon sa template",
+      "prints": "Magpi-print nang humigit-kumulang {0} pt sa napiling papel.",
+      "limited": "Ito na ang pinakamalaking kasya sa isang linya.",
+      "weights": {
+        "w300": "Manipis",
+        "w400": "Karaniwan",
+        "w500": "Katamtaman",
+        "w600": "Medyo makapal",
+        "w700": "Makapal",
+        "w800": "Napakakapal"
+      }
+    },
+    "play": {
+      "button": "Maglaro",
+      "title": "Maglaro ng bingo",
+      "close": "Isara",
+      "stamps": "Mga selyo",
+      "shape": "Selyo",
+      "ink": "Tinta",
+      "hint": "I-tap ang numero para lagyan ng selyo. Ang pinakahuling selyo lang ang maaaring bawiin, gamit ang Ibalik o sa pag-tap ulit dito.",
+      "undo": "Ibalik",
+      "reset": "I-reset",
+      "resetTitle": "Burahin ang mga selyo?",
+      "resetBody": "Pareho pa rin ang card at mga numero. Mga selyo lang ang aalisin, at hindi na ito maibabalik.",
+      "slide": "I-slide para i-reset",
+      "slideLabel": "I-slide hanggang dulo para i-reset ang mga selyo",
+      "cancel": "Panatilihin ang mga selyo",
+      "icons": {
+        "heart": "Puso",
+        "flower": "Bulaklak",
+        "star": "Bituin",
+        "sparkle": "Kislap",
+        "dot": "Tuldok",
+        "diamond": "Diyamante",
+        "check": "Tsek",
+        "cross": "Ekis"
+      },
+      "colors": {
+        "red": "Pulang rosas",
+        "blush": "Blush",
+        "gold": "Ginto",
+        "taupe": "Taupe",
+        "ink": "Itim na tinta"
+      },
+      "continue": "Ipagpatuloy ang laro",
+      "resetDone": "Naalis na ang mga selyo",
+      "showStamps": "Ipakita ang mga selyo",
+      "hideStamps": "Itago ang mga selyo"
+    },
+    "testCard": "Test card"
+  },
+  "bingo": {
+    "pageTitle": "Wedding Bingo",
+    "boardLabel": "Bingo board",
+    "draw": "Bumunot",
+    "drawing": "Bumubunot",
+    "autoStart": "Simulan ang kusang pagbunot",
+    "autoPause": "I-pause ang kusang pagbunot",
+    "resume": "Ituloy",
+    "delay": "Pagitan ng kusang pagbunot",
+    "seconds": "{0} s",
+    "secondsUnit": "s",
+    "continue": "Magpatuloy",
+    "revealManual": "Mano-mano",
+    "revealManualHint": "Mananatili hanggang pindutin ang Space. Para lang sa mano-manong bunot: 2 s ang auto draw.",
+    "reveal": {
+      "continueHint": "Pindutin ang Space para magpatuloy",
+      "replayHint": "Pindutin ang Space para isara"
+    },
+    "tips": {
+      "draw": "Bumubunot ng susunod na numero, ipinapakita nang malaki, saka minamarkahan sa board. Kapag Mano-mano ang reveal, pindutin muli para isara ang card, at isa pa para bumunot.",
+      "auto": "Kusang bumubunot ng sunud-sunod na numero. Humihinto kapag bumunot nang manu-mano, nag-undo o nagbukas ng Settings.",
+      "delay": "Ilang segundo maghihintay ang auto draw pagkalapag ng numero bago bumunot muli. 3 hanggang 60.",
+      "reveal": "Gaano katagal mananatiling malaki ang numero bago lumipad sa board: 1 hanggang 8 segundo, o Mano-mano, na naghihintay sa Space. Para lang ito sa mano-manong bunot; 2 segundo ang auto draw.",
+      "layouts": {
+        "tote": "Limang column sa ilalim ng B I N G O, kita ang lahat ng salita. Ang pinakapangkalahatang view.",
+        "rows": "Limang pahalang na hanay, isa sa bawat letra, kita ang lahat ng salita.",
+        "mystery": "Pader ng mga numerong magkakasunod. Nakatago ang salita hanggang mabunot at bumaligtad ang tile.",
+        "story": "Paliku-likong daan na may isang kabanata sa bawat letra. Lumalabas ang salita kapag nabunot.",
+        "balls": "Mga hanay ng bingo ball, isa sa bawat letra. Lumalabas ang salita kapag nabunot."
+      },
+      "pattern": "Piliin ang hugis na kailangang mabuo ng mga bisita. Gabay lang ito: hindi sinusuri rito ang mga nanalong card.",
+      "undo": "Inaalis sa board ang huling nabunot na numero. May ilang segundo para ibalik ito.",
+      "reset": "Nagsisimula ng bagong laro at binubura ang lahat ng nabunot. Kailangang mag-type ng salita para kumpirmahin.",
+      "sound": "Maikling tunog sa tuwing ibinubunyag ang numero.",
+      "display": "Itinatago ang bar na ito pagkalipas ng ilang segundong walang galaw. Igalaw ang pointer o pumindot ng key para bumalik.",
+      "fullscreen": "Pinupuno ang buong screen, bagay sa projector. Pindutin ang Esc para lumabas.",
+      "settings": "Haba ng listahan ng nabunot, tunog, backup at restore, mga salita at naka-save na data.",
+      "help": "Ipinapakita ang mga keyboard shortcut.",
+      "statusTitle": "Naka-save na progreso",
+      "status": "Naka-save sa browser na ito ang laro habang naglalaro, kaya hindi ito mawawala kapag nag-refresh."
+    },
+    "nextIn": "Susunod na bunot sa {0} s",
+    "revealTime": "Tagal ng pagpapakita",
+    "layout": "Ayos ng board",
+    "pattern": "Target na pattern",
+    "undo": "Bawiin ang huling bunot",
+    "reset": "I-reset ang laro",
+    "soundOn": "Buksan ang tunog",
+    "soundOff": "Patayin ang tunog",
+    "fullscreenEnter": "Mag-fullscreen",
+    "fullscreenExit": "Lumabas sa fullscreen",
+    "displayOn": "Kusang itago ang mga kontrol",
+    "displayOff": "Panatilihing nakikita ang mga kontrol",
+    "settings": "Mga setting",
+    "help": "Mga shortcut sa keyboard",
+    "saved": "Naka-save",
+    "saving": "Sine-save",
+    "notSaved": "Hindi naka-save",
+    "counter": "Nabunot {0} / {1}",
+    "complete": "Nabunot na ang lahat ng {0} numero",
+    "state": {
+      "drawn": "nabunot",
+      "undrawn": "hindi pa nabubunot",
+      "latest": "pinakabagong bunot"
+    },
+    "recent": {
+      "title": "Kamakailang nabunot",
+      "empty": "Wala pang nabubunot",
+      "size": "Bilang ng ipinapakita",
+      "all": "Lahat",
+      "close": "Isara",
+      "justNow": "ngayon lang"
+    },
+    "patternCaption": "Ang unang makabuo ng pattern na ito ay sisigaw ng BINGO",
+    "free": "F",
+    "patterns": {
+      "heart": "Puso",
+      "line": "Kahit Anong Linya",
+      "corners": "Apat na Sulok",
+      "x": "X",
+      "plus": "Plus",
+      "frame": "Kuwadro",
+      "stamp": "Selyo",
+      "diamond": "Maliit na Diamante",
+      "t": "Letrang T",
+      "blackout": "Blackout"
+    },
+    "layouts": {
+      "tote": "Tote Board",
+      "rows": "Mga Hanay",
+      "mystery": "Misteryong Pader",
+      "story": "Landas ng Kuwento",
+      "balls": "Mga Bola"
+    },
+    "toast": {
+      "undone": "Binawi ang {0}",
+      "redo": "Ulitin",
+      "external": "Na-update mula sa ibang tab"
+    },
+    "lock": {
+      "message": "Ibang tab ang kumokontrol sa larong ito",
+      "takeControl": "Kunin ang kontrol"
+    },
+    "banner": {
+      "notSaved": "Hindi nase-save ang progreso sa browser na ito",
+      "download": "I-download ang backup",
+      "corrupt": "Hindi mabasa ang naka-save na data. Nagsimula ng bagong laro.",
+      "recovered": "Hindi mabasa ang naka-save na data. Ibinalik ang huling maayos na kopya.",
+      "future": "Mula sa mas bagong bersyon ng page ang naka-save na data. Hindi ito binago.",
+      "downloadRaw": "I-download ang naka-save na data",
+      "dismiss": "Isara"
+    },
+    "resetDialog": {
+      "body": "Buburahin nito ang lahat ng nabunot. Hindi na ito mababawi.",
+      "confirmWord": "RESET",
+      "typeToConfirm": "I-type ang {0} para kumpirmahin",
+      "alsoSettings": "Ibalik din sa default ang mga setting",
+      "cancel": "Kanselahin"
+    },
+    "keys": {
+      "draw": "Bumunot",
+      "auto": "Simulan o i-pause ang kusang pagbunot",
+      "undo": "Bawiin ang huling bunot",
+      "fullscreen": "Fullscreen",
+      "layout": "Susunod na ayos",
+      "pattern": "Susunod na pattern"
+    },
+    "panel": {
+      "close": "Isara",
+      "sound": "Tunog sa pagpapakita",
+      "advanced": "Advanced",
+      "scripted": "Nakatakdang pagkakasunod",
+      "scriptedHelp": "Mag-paste ng hanggang 75 magkakaibang numero mula 1 hanggang 75. Susundin ito, tapos random na.",
+      "sequence": "Pagkakasunod",
+      "loadFile": "Mag-load mula sa file",
+      "apply": "Ilapat",
+      "useRandom": "Gumamit ng random",
+      "scriptActive": "Naka-on ang nakatakdang pagkakasunod: {0} numero",
+      "scriptInvalid": "Maglagay ng 1 hanggang 75 magkakaibang numero mula 1 hanggang 75.",
+      "words": "Mga salita",
+      "customWords": "Pasadyang mga salita",
+      "loadWords": "Mag-load ng config ng mga salita (JSON)",
+      "preview": "{0} salita, halimbawa {1}",
+      "useWords": "Gamitin ang mga salitang ito",
+      "resetWords": "Ibalik ang orihinal na mga salita",
+      "wordsNotSaved": "Para sa pagbisitang ito lang: hindi ito na-save.",
+      "invalidFile": "Hindi magagamit ang file na ito:",
+      "backup": "Backup",
+      "restore": "Ibalik mula sa backup",
+      "restoreConfirm": "Palitan ang kasalukuyang laro ng backup na ito ({0} bunot)?",
+      "replace": "Palitan",
+      "restored": "Naibalik ang backup",
+      "restoreFailed": "Hindi maibabalik ang backup na ito:",
+      "data": "Data",
+      "clear": "Burahin ang lahat ng data ng bingo",
+      "clearConfirm": "Buburahin nito ang lahat ng bunot, setting at pasadyang salita ng page na ito. Hindi na ito mababawi.",
+      "clearNow": "Burahin lahat"
+    },
+    "error": {
+      "title": "May problema sa file ng mga salita ng bingo",
+      "intro": "Ayusin ang bingo.config.json at i-deploy muli. Walang nasimulang laro.",
+      "number": "Numero",
+      "field": "Field",
+      "problem": "Problema"
+    },
+    "moreControls": "Ipakita ang mga kontrol",
+    "fewerControls": "Itago ang mga kontrol"
   }
 }

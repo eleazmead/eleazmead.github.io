@@ -1,0 +1,184 @@
+:host {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: 0.5rem;
+}
+
+h2 {
+  margin: 0;
+}
+
+.letter {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--bingo-accent-brown);
+  line-height: 1;
+}
+
+:host(.tote) {
+  .column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.35rem;
+  }
+
+  .letter {
+    text-align: center;
+    font-size: clamp(1.8rem, 5vh, 3.6rem);
+    border-bottom: 2px solid var(--bingo-accent-brown);
+  }
+
+  .list {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: repeat(var(--count), minmax(0, 1fr));
+    gap: 0.28rem;
+  }
+}
+
+:host(:is(.rows, .balls)) {
+  flex-direction: column;
+
+  .band {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .letter {
+    display: flex;
+    flex: none;
+    width: clamp(2rem, 3.5vw, 4rem);
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.8rem, 3vw, 3.6rem);
+    border-right: 2px solid var(--bingo-accent-brown);
+  }
+
+  .list {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    grid-auto-rows: 100%;
+    gap: 0.3rem;
+  }
+}
+
+.wall {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
+:host(.story) {
+  flex-direction: column;
+  gap: 0.15rem;
+
+  .chapter {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .chapter-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(0.95rem, 2.4vh, 1.6rem);
+    color: var(--bingo-text);
+
+    .letter {
+      margin-right: 0.35rem;
+      font-style: normal;
+    }
+  }
+
+  .track {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    path {
+      fill: none;
+      stroke: var(--bingo-border);
+      stroke-width: 3;
+      stroke-dasharray: 7 6;
+      stroke-linecap: round;
+    }
+  }
+
+  .nodes {
+    position: absolute;
+    inset: 0;
+
+    app-bingo-tile {
+      position: absolute;
+      height: 74%;
+    }
+  }
+}
+
+// Narrow screens: tiles wrap, keep a usable height and the board scrolls.
+@media (max-width: 899px) {
+  :host {
+    height: auto;
+  }
+
+  :host(.tote) {
+    min-width: 40rem;
+
+    .list {
+      grid-template-rows: repeat(var(--count), 2.75rem);
+    }
+  }
+
+  :host(:is(.rows, .balls)) .list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 5.5rem;
+  }
+
+  .wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 5rem;
+  }
+
+  :host(.story) {
+    .nodes {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-auto-rows: 6.5rem;
+      gap: 0.3rem;
+
+      app-bingo-tile {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        width: auto !important;
+        height: 100%;
+      }
+    }
+
+    svg {
+      display: none;
+    }
+  }
+}

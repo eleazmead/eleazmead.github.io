@@ -1,0 +1,293 @@
+// Sizes use container query units so every layout scales with its grid cell.
+:host {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+  border: 1px solid var(--bingo-border);
+  border-radius: 8px;
+  background: var(--bingo-surface-2);
+  color: var(--bingo-text-muted);
+  transition:
+    transform 0.2s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+:host(.replayable) {
+  cursor: pointer;
+}
+
+:host(:hover) {
+  transform: translateY(-2px);
+  outline: 1px solid var(--bingo-accent-brown);
+}
+
+.number {
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.word {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-align: center;
+}
+
+.disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: clamp(0.7rem, 34cqmin, 1.25rem);
+  height: clamp(0.7rem, 34cqmin, 1.25rem);
+}
+
+.seq {
+  position: absolute;
+  right: 4px;
+  bottom: 1px;
+  font-size: clamp(0.55rem, 20cqh, 0.7rem);
+}
+
+// Card: number on the left, word beside it.
+:host([data-variant='card']) {
+  .disc {
+    width: 17cqw;
+    height: 100cqh;
+    font-size: min(46cqh, 9cqw);
+  }
+
+  .word {
+    flex: 1;
+    align-self: center;
+    padding: 0 14cqw 0 0.2rem;
+    font-size: clamp(0.65rem, min(40cqh, 8.4cqw), 2rem);
+  }
+}
+
+:host([data-variant='stack']) {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5cqh;
+  padding: 2px;
+
+  .number {
+    font-size: min(34cqw, 20cqh);
+  }
+
+  .word {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    font-size: clamp(0.6rem, min(15.5cqw, 13cqh), 1.4rem);
+  }
+}
+
+// Drawn: solid pink with dark text, plus the check mark, so it never relies on hue alone.
+:host([data-state='drawn']:is([data-variant='card'], [data-variant='stack'])),
+:host([data-state='latest']:is([data-variant='card'], [data-variant='stack'])) {
+  border-color: var(--bingo-accent-pink);
+  background: var(--bingo-accent-pink);
+  color: var(--bingo-on-accent);
+  font-weight: 500;
+}
+
+:host([data-variant='flip']) {
+  border: 0;
+  background: none;
+  perspective: 600px;
+
+  .flip {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5cqh;
+    padding: 2px;
+    border: 1px solid var(--bingo-border);
+    border-radius: 8px;
+    background: var(--bingo-surface-2);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .front .number {
+    font-size: min(42cqw, 40cqh);
+  }
+
+  .back {
+    transform: rotateY(180deg);
+    border-color: var(--bingo-accent-pink);
+    background: var(--bingo-accent-pink);
+    color: var(--bingo-on-accent);
+    font-weight: 500;
+
+    .number {
+      font-size: min(24cqw, 17cqh);
+    }
+
+    .word {
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+      font-size: clamp(0.6rem, min(15.5cqw, 13cqh), 1.6rem);
+    }
+  }
+}
+
+:host([data-variant='flip']:not([data-state='undrawn'])) .flip {
+  transform: rotateY(180deg);
+}
+
+// Ball and node: a disc with the number, the word underneath once drawn.
+:host(:is([data-variant='ball'], [data-variant='node'])) {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3cqh;
+  border: 0;
+  background: none;
+
+  .disc {
+    position: relative;
+    flex: none;
+    border: 2px solid var(--bingo-border);
+    border-radius: 50%;
+    background: var(--bingo-surface-2);
+  }
+
+  .check {
+    top: 6%;
+    right: 50%;
+    transform: translateX(50%);
+    width: 24%;
+    height: 24%;
+  }
+
+  .word {
+    color: var(--bingo-text);
+    font-size: clamp(0.6rem, min(15.5cqw, 11cqh), 1.35rem);
+  }
+}
+
+:host([data-variant='ball']) {
+  justify-content: center;
+
+  .disc {
+    width: min(82cqw, 58cqh);
+    height: min(82cqw, 58cqh);
+    font-size: min(30cqw, 21cqh);
+  }
+
+  .word {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+
+// The story path draws its line through the middle of this disc: keep 36cqh in step with it.
+:host([data-variant='node']) {
+  .disc {
+    width: 36cqh;
+    height: 36cqh;
+    font-size: 17cqh;
+  }
+
+  .word {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    font-size: clamp(0.65rem, min(16cqw, 14cqh), 1.4rem);
+  }
+}
+
+:host(:is([data-variant='ball'], [data-variant='node']):not([data-state='undrawn'])) .disc {
+  border-color: var(--bingo-accent-pink);
+  background: var(--bingo-accent-pink);
+  color: var(--bingo-on-accent);
+  box-shadow: 0 0 14px rgba(217, 160, 168, 0.55);
+}
+
+// Latest: gold ring and a gentle pulsing glow (opacity only). Exactly one tile at a time.
+:host([data-state='latest']:not([data-variant='ball'], [data-variant='node'])),
+:host([data-state='latest']:is([data-variant='ball'], [data-variant='node'])) .disc {
+  outline: 3px solid var(--bingo-accent-gold);
+  outline-offset: 1px;
+}
+
+:host([data-state='latest']:not([data-variant='ball'], [data-variant='node']))::after,
+:host([data-state='latest']:is([data-variant='ball'], [data-variant='node'])) .disc::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  box-shadow: 0 0 20px 4px var(--bingo-accent-gold);
+  pointer-events: none;
+  animation: bingo-glow 2s ease-in-out infinite;
+}
+
+:host(.pulsing)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+  background: var(--bingo-accent-gold);
+  pointer-events: none;
+  opacity: 0;
+  animation: bingo-flash 0.8s ease-in-out 2;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes bingo-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes bingo-flash {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([data-state='latest'])::after,
+  :host([data-state='latest']) .disc::after {
+    animation: none;
+    opacity: 0.5;
+  }
+}

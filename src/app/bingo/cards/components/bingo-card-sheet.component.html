@@ -1,0 +1,25 @@
+@for (item of placed(); track item.card.serial) {
+  <app-bingo-card
+    class="slot"
+    [style.left.mm]="item.rect.x"
+    [style.top.mm]="item.rect.y"
+    [design]="design()"
+    [width]="item.rect.width"
+    [height]="item.rect.height"
+    [cells]="item.card.cells"
+    [serial]="item.card.serial"
+    [letters]="letters()"
+    [wordOf]="wordOf()"
+  />
+}
+@for (cut of plan().cuts; track $index) {
+  <span
+    class="cut"
+    [class.cut--vertical]="cut.orientation === 'vertical'"
+    [class.cut--horizontal]="cut.orientation === 'horizontal'"
+    [style.left.mm]="cut.orientation === 'vertical' ? cut.at : cut.from"
+    [style.top.mm]="cut.orientation === 'vertical' ? cut.from : cut.at"
+    [style.width.mm]="cut.orientation === 'vertical' ? null : cut.to - cut.from"
+    [style.height.mm]="cut.orientation === 'vertical' ? cut.to - cut.from : null"
+  ></span>
+}

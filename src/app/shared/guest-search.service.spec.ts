@@ -31,6 +31,7 @@ const guestRow: GuestRow = {
   userAgent: '',
   imageUrl: '',
   imageCaption: '',
+  international: '',
 };
 
 function makeService(row: GuestRow | null) {

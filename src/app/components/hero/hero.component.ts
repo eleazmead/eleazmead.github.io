@@ -17,6 +17,11 @@ import {
   shouldShowGuestLetterForMatch,
 } from '../../shared/guest-search.service';
 import { TranslatePipe } from '../../shared/translate.pipe';
+import {
+  injectIsInternationalGuest,
+  timelineDescriptionKey,
+} from '../../shared/international-guest';
+import { WeddingDayService } from '../../shared/wedding-day.service';
 import { TranslationService } from '../../shared/translation.service';
 
 @Component({
@@ -32,12 +37,15 @@ export class HeroComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly guestSearch = inject(GuestSearchService);
   private readonly ts = inject(TranslationService);
+  private readonly weddingDay = inject(WeddingDayService);
   private visibilityObserver?: IntersectionObserver;
 
   readonly config = APP_CONFIG;
+  private readonly isInternational = injectIsInternationalGuest();
   readonly hasInvitationHash = signal(false);
   readonly guestHeadlineName = signal<string | null>(null);
   readonly guestNameLoading = signal(false);
+  readonly guestAttended = signal(false);
   readonly shouldMoveRsvpCta = signal(false);
   readonly headlineTemplate = computed(() => this.ts.t('hero.headline'));
   readonly loadingHeadline = computed(() =>
@@ -49,7 +57,48 @@ export class HeroComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly unpersonalizedHeadline = computed(() =>
     this.headlineTemplate().replace(/^\{0\},\s*/, ''),
   );
-  readonly showHeroCta = computed(() => !this.guestNameLoading() && !this.shouldMoveRsvpCta());
+  readonly isWeddingDay = this.weddingDay.isWeddingDay;
+  readonly isAfterWedding = this.weddingDay.isAfterWedding;
+  readonly backdropWebm = this.isAfterWedding()
+    ? this.config.assets.heroPostWeddingWebm
+    : this.config.assets.heroBackdropWebm;
+  readonly backdropMp4 = this.isAfterWedding()
+    ? this.config.assets.heroPostWeddingMp4
+    : this.config.assets.heroBackdropMp4;
+  readonly showHeroCta = computed(
+    () => !this.isWeddingDay() && !this.guestNameLoading() && !this.shouldMoveRsvpCta(),
+  );
+  readonly dateLine = computed(() => {
+    const date = this.ts.t('couple.weddingDate');
+    return this.isWeddingDay() ? this.ts.t('weddingDay.todayDate').replace('{0}', date) : date;
+  });
+
+  readonly afterMessage = computed(() => {
+    const name = this.guestHeadlineName();
+    if (!name) return this.ts.t('weddingDay.afterMessage');
+    const key = this.guestAttended() ? 'afterMessageAttended' : 'afterMessageAbsent';
+    return this.ts.t(`weddingDay.${key}`).replace('{0}', name);
+  });
+
+  readonly guide = computed(() => {
+    if (!this.isWeddingDay()) return null;
+    const events = this.config.weddingDay.events;
+    const live = this.weddingDay.liveIndex();
+    const next = this.weddingDay.nextIndex();
+    const shown = events[live >= 0 ? live : 0];
+    const venue = shown.venue
+      ? this.ts.t(shown.venue === 'ceremony' ? 'couple.ceremonyVenue' : 'couple.receptionVenue')
+      : '';
+    return {
+      isLive: live >= 0,
+      id: shown.id,
+      descriptionKey: timelineDescriptionKey(shown.id, this.isInternational()),
+      time: this.weddingDay.formatTime(shown.start),
+      venue,
+      nextId: next >= 0 ? events[next].id : null,
+      nextTime: next >= 0 ? this.weddingDay.formatTime(events[next].start) : '',
+    };
+  });
 
   ngOnInit(): void {
     const hashInput = this.route.snapshot.paramMap.get('rsvpHash')?.trim() ?? '';
@@ -66,6 +115,10 @@ export class HeroComponent implements OnInit, AfterViewInit, OnDestroy {
             ? letterAddress
             : result.matchedName.trim().split(/\s+/)[0];
 
+          const entries = result.row.rsvpRaw?.[result.row.fullName] ?? [];
+          this.guestAttended.set(
+            entries.some((entry) => entry.Guest === result.matchedName && entry.RSVP),
+          );
           this.shouldMoveRsvpCta.set(shouldShowGuestLetter);
           if (headlineName) this.guestHeadlineName.set(headlineName);
         }
@@ -121,6 +174,14 @@ export class HeroComponent implements OnInit, AfterViewInit, OnDestroy {
     event.preventDefault();
     const targetId = this.shouldMoveRsvpCta() ? 'guest-letter' : 'our-story';
     document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  seeTimeline(event: Event): void {
+    event.preventDefault();
+    const target =
+      document.querySelector<HTMLElement>('.wedding-timeline__event--live') ??
+      document.getElementById('wedding-timeline');
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   scrollToRsvp(event: Event): void {

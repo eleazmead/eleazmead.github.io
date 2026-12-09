@@ -1,0 +1,171 @@
+<dialog appBingoModal aria-labelledby="bingo-settings-title" (close)="closed.emit()">
+  <header>
+    <h2 id="bingo-settings-title">{{ 'bingo.settings' | translate }}</h2>
+    <button type="button" (click)="closed.emit()">{{ 'bingo.panel.close' | translate }}</button>
+  </header>
+
+  <section>
+    <label class="check">
+      {{ 'bingo.recent.size' | translate }}
+      <select (change)="setCount($any($event.target).value)">
+        @for (count of counts; track count) {
+          <option [value]="count" [selected]="count === state.settings().recentCount">
+            {{ count === 75 ? ('bingo.recent.all' | translate) : count }}
+          </option>
+        }
+      </select>
+    </label>
+    <label class="check">
+      <input
+        #sound
+        type="checkbox"
+        [checked]="state.settings().soundOn"
+        (change)="state.updateSettings({ soundOn: sound.checked })"
+      />
+      {{ 'bingo.panel.sound' | translate }}
+    </label>
+  </section>
+
+  <section>
+    <h3>{{ 'bingo.panel.backup' | translate }}</h3>
+    <div class="row">
+      <button type="button" (click)="download()">{{ 'bingo.banner.download' | translate }}</button>
+      <label class="file">
+        {{ 'bingo.panel.restore' | translate }}
+        <input
+          #backup
+          type="file"
+          accept=".json,application/json"
+          (change)="chooseBackup(backup)"
+        />
+      </label>
+    </div>
+    @if (pendingRestore(); as pending) {
+      <p class="row">
+        {{ 'bingo.panel.restoreConfirm' | translate | bingoFill: pending.state.draws.length }}
+        <button type="button" class="primary" (click)="restore()">
+          {{ 'bingo.panel.replace' | translate }}
+        </button>
+        <button type="button" (click)="pendingRestore.set(null)">
+          {{ 'bingo.resetDialog.cancel' | translate }}
+        </button>
+      </p>
+    }
+    @if (restoreErrors().length) {
+      <p>{{ 'bingo.panel.restoreFailed' | translate }}</p>
+      <ul class="problems" role="alert">
+        @for (error of restoreErrors(); track $index) {
+          <li>{{ error }}</li>
+        }
+      </ul>
+    }
+    @if (restored()) {
+      <p role="status">{{ 'bingo.panel.restored' | translate }}</p>
+    }
+  </section>
+
+  <section>
+    <h3>
+      {{ 'bingo.panel.words' | translate }}
+      @if (config.hasOverride()) {
+        <span class="badge">{{ 'bingo.panel.customWords' | translate }}</span>
+      }
+    </h3>
+    <div class="row">
+      <label class="file">
+        {{ 'bingo.panel.loadWords' | translate }}
+        <input #words type="file" accept=".json,application/json" (change)="loadWords(words)" />
+      </label>
+      @if (config.hasOverride()) {
+        <button type="button" (click)="config.clearOverride()">
+          {{ 'bingo.panel.resetWords' | translate }}
+        </button>
+      }
+    </div>
+    @if (pendingWords(); as pending) {
+      <p class="row">
+        {{
+          'bingo.panel.preview'
+            | translate
+            | bingoFill: pending.config.words.length : sample(pending.config)
+        }}
+        <button type="button" class="primary" (click)="useWords()">
+          {{ 'bingo.panel.useWords' | translate }}
+        </button>
+      </p>
+    }
+    @if (wordProblems().length) {
+      <p>{{ 'bingo.panel.invalidFile' | translate }}</p>
+      <ul class="problems" role="alert">
+        @for (problem of wordProblems(); track $index) {
+          <li>{{ problem.field }}: {{ problem.message }}</li>
+        }
+      </ul>
+    }
+    @if (wordsNotSaved()) {
+      <p role="alert">{{ 'bingo.panel.wordsNotSaved' | translate }}</p>
+    }
+  </section>
+
+  <section>
+    <details>
+      <summary>{{ 'bingo.panel.advanced' | translate }}</summary>
+      <h3>{{ 'bingo.panel.scripted' | translate }}</h3>
+      <p class="hint">{{ 'bingo.panel.scriptedHelp' | translate }}</p>
+      <textarea
+        #sequence
+        rows="3"
+        [attr.aria-label]="'bingo.panel.sequence' | translate"
+        [value]="state.settings().scriptedSequence?.join(', ') ?? ''"
+      ></textarea>
+      <div class="row">
+        <label class="file">
+          {{ 'bingo.panel.loadFile' | translate }}
+          <input
+            #script
+            type="file"
+            accept=".txt,.csv,.json,text/plain"
+            (change)="loadSequence(script, sequence)"
+          />
+        </label>
+        <button type="button" class="primary" (click)="applySequence(sequence.value)">
+          {{ 'bingo.panel.apply' | translate }}
+        </button>
+        <button type="button" (click)="useRandom(); sequence.value = ''">
+          {{ 'bingo.panel.useRandom' | translate }}
+        </button>
+      </div>
+      @if (scriptInvalid()) {
+        <p role="alert">{{ 'bingo.panel.scriptInvalid' | translate }}</p>
+      }
+      @if (state.settings().drawOrder === 'scripted') {
+        <p role="status">
+          {{
+            'bingo.panel.scriptActive'
+              | translate
+              | bingoFill: state.settings().scriptedSequence?.length ?? 0
+          }}
+        </p>
+      }
+    </details>
+  </section>
+
+  <section>
+    <h3>{{ 'bingo.panel.data' | translate }}</h3>
+    @if (confirmingClear()) {
+      <p role="alert">{{ 'bingo.panel.clearConfirm' | translate }}</p>
+      <div class="row">
+        <button type="button" (click)="confirmingClear.set(false)">
+          {{ 'bingo.resetDialog.cancel' | translate }}
+        </button>
+        <button type="button" class="primary" (click)="clearAll()">
+          {{ 'bingo.panel.clearNow' | translate }}
+        </button>
+      </div>
+    } @else {
+      <button type="button" (click)="confirmingClear.set(true)">
+        {{ 'bingo.panel.clear' | translate }}
+      </button>
+    }
+  </section>
+</dialog>
