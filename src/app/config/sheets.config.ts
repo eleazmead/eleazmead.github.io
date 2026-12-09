@@ -24,6 +24,7 @@ export const SHEETS_CONFIG = {
     userAgent: 18, // S
     imageUrl: 19, // T
     imageCaption: 20, // U
+    international: 21, // V
   },
   logColumns: {
     id: 0,

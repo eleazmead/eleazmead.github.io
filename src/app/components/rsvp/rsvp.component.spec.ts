@@ -232,6 +232,7 @@ const guestRow: GuestRow = {
   userAgent: '',
   imageUrl: '',
   imageCaption: '',
+  international: '',
 };
 
 function prepareMatchedGuest(component: RsvpComponent, row: GuestRow): void {

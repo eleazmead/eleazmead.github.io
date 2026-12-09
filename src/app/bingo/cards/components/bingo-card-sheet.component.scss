@@ -1,0 +1,39 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.slot {
+  position: absolute;
+}
+
+// Cut guides: a fine dashed grey line, only ever in the gutters and margins.
+.cut {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+}
+
+.cut--vertical {
+  border-left: 0.25mm dashed #8c8c8c;
+}
+
+.cut--horizontal {
+  border-top: 0.25mm dashed #8c8c8c;
+}
+
+@media print {
+  :host {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  :host(:last-child) {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

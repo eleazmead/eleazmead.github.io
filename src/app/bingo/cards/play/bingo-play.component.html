@@ -1,0 +1,267 @@
+<div
+  class="play"
+  [class.play--opening]="phase() === 'opening'"
+  [class.play--closing]="phase() === 'closing'"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="'bingoCards.play.title' | translate"
+>
+  <button #closeButton type="button" class="play__close" (click)="requestClose()">
+    <span aria-hidden="true">&times;</span>
+    {{ 'bingoCards.play.close' | translate }}
+  </button>
+
+  <div class="play__spacer" aria-hidden="true"></div>
+
+  <div #stage class="play__stage">
+    <app-bingo-scaled
+      #cardBox
+      [class.play__arrive]="shredding()"
+      [widthMm]="100"
+      [heightMm]="130"
+      [scale]="cardScale()"
+    >
+      <app-bingo-card
+        class="play__card"
+        [design]="design()"
+        [width]="100"
+        [height]="130"
+        [cells]="cells()"
+        [serial]="serial()"
+        [letters]="letters()"
+        [wordOf]="wordOf()"
+        [interactive]="true"
+        [thud]="thud()"
+        [marks]="cardMarks()"
+        (cellTap)="tap($event)"
+      />
+    </app-bingo-scaled>
+
+    <!-- The old, marked card: a shiny comb sweeps up it, then its strips fall away. -->
+    @if (shredding()) {
+      <div
+        class="shred"
+        aria-hidden="true"
+        [style.width.px]="cardPx().w"
+        [style.height.px]="cardPx().h"
+        [style.--strips]="strips"
+      >
+        @for (piece of shredPieces(); track piece.i) {
+          <div
+            class="shred__strip"
+            [style.clip-path]="piece.clip"
+            [style.transform-origin]="piece.origin"
+            [style.--stagger]="piece.stagger + 's'"
+            [style.--fall]="piece.fall + 's'"
+            [style.--drift]="piece.drift + 'px'"
+            [style.--spin]="piece.spin + 'deg'"
+          >
+            <app-bingo-scaled [widthMm]="100" [heightMm]="130" [scale]="cardScale()">
+              <app-bingo-card
+                class="play__card"
+                [design]="design()"
+                [width]="100"
+                [height]="130"
+                [cells]="cells()"
+                [serial]="serial()"
+                [letters]="letters()"
+                [wordOf]="wordOf()"
+                [marks]="piece.marks"
+              />
+            </app-bingo-scaled>
+          </div>
+        }
+        <div class="shred__slits"></div>
+        <div class="shred__comb">
+          <div class="shred__comb-body" [style.clip-path]="combClip"></div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <aside class="play__tray" [attr.aria-label]="'bingoCards.play.stamps' | translate">
+    <!-- Phones only: a tab on the panel's top-right corner that shows or hides the stamps. -->
+    <button
+      type="button"
+      class="tray__notch"
+      [class.tray__notch--open]="stampsOpen()"
+      [attr.aria-expanded]="stampsOpen()"
+      aria-controls="tray-stamps"
+      [attr.aria-label]="
+        (stampsOpen() ? 'bingoCards.play.hideStamps' : 'bingoCards.play.showStamps') | translate
+      "
+      (click)="toggleStamps()"
+    >
+      <!-- One continuous outline: the tab and the curves that flare into the panel's edge. -->
+      <svg class="notch__shape" viewBox="0 0 68 30" aria-hidden="true" focusable="false">
+        <path
+          class="notch__fill"
+          d="M0 29A10 10 0 0 0 10 19V10A9 9 0 0 1 19 1H49A9 9 0 0 1 58 10V19A10 10 0 0 0 68 29V30H0Z"
+        />
+        <path
+          class="notch__edge"
+          d="M0 29A10 10 0 0 0 10 19V10A9 9 0 0 1 19 1H49A9 9 0 0 1 58 10V19A10 10 0 0 0 68 29"
+        />
+      </svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M6 14l6-6 6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+    <div id="tray-stamps" class="tray__stamps" [class.tray__stamps--collapsed]="!stampsOpen()">
+      <div class="tray__stamps-inner">
+        <div class="tray__group">
+          <h2 class="tray__h">{{ 'bingoCards.play.shape' | translate }}</h2>
+          <div
+            class="tray__row"
+            role="radiogroup"
+            [attr.aria-label]="'bingoCards.play.shape' | translate"
+          >
+            @for (id of iconIds; track id) {
+              <button
+                type="button"
+                class="chip"
+                role="radio"
+                [class.chip--on]="icon() === id"
+                [attr.aria-checked]="icon() === id"
+                [attr.aria-label]="'bingoCards.play.icons.' + id | translate"
+                (click)="pick(id, color())"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                  [style.color]="colors[color()]"
+                >
+                  @if (icons[id].stroke) {
+                    <path
+                      [attr.d]="icons[id].d"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  } @else {
+                    <path [attr.d]="icons[id].d" fill="currentColor" />
+                  }
+                </svg>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="tray__group">
+          <h2 class="tray__h">{{ 'bingoCards.play.ink' | translate }}</h2>
+          <div
+            class="tray__row"
+            role="radiogroup"
+            [attr.aria-label]="'bingoCards.play.ink' | translate"
+          >
+            @for (id of colorIds; track id) {
+              <button
+                type="button"
+                class="swatch"
+                role="radio"
+                [class.swatch--on]="color() === id"
+                [attr.aria-checked]="color() === id"
+                [attr.aria-label]="'bingoCards.play.colors.' + id | translate"
+                [style.background]="colors[id]"
+                (click)="pick(icon(), id)"
+              ></button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="tray__hint">{{ 'bingoCards.play.hint' | translate }}</p>
+
+    <div class="tray__actions">
+      <button type="button" class="act" [disabled]="!canUndo()" (click)="undo()">
+        {{ 'bingoCards.play.undo' | translate }}
+      </button>
+      <button type="button" class="act act--danger" [disabled]="!stampCount()" (click)="askReset()">
+        {{ 'bingoCards.play.reset' | translate }}
+      </button>
+    </div>
+  </aside>
+
+  @if (confirming()) {
+    <div class="modal" [class.modal--leaving]="leaving()" (click)="cancelReset()">
+      <div
+        class="modal__box"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="reset-title"
+        aria-describedby="reset-body"
+        (click)="$event.stopPropagation()"
+      >
+        <h2 id="reset-title" class="modal__title">
+          {{ 'bingoCards.play.resetTitle' | translate }}
+        </h2>
+        <p id="reset-body" class="modal__body">{{ 'bingoCards.play.resetBody' | translate }}</p>
+        <div
+          #track
+          class="slide"
+          [class.slide--drag]="dragging()"
+          [class.slide--done]="done()"
+          [style.--p]="slide()"
+        >
+          <div class="slide__fill"></div>
+          <span class="slide__label" aria-hidden="true">
+            {{ (done() ? 'bingoCards.play.resetDone' : 'bingoCards.play.slide') | translate }}
+          </span>
+          <div
+            class="slide__thumb"
+            role="slider"
+            tabindex="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-valuenow]="slideRounded()"
+            [attr.aria-label]="'bingoCards.play.slideLabel' | translate"
+            (pointerdown)="slideStart($event, track)"
+            (pointermove)="slideMove($event)"
+            (pointerup)="slideEnd()"
+            (pointercancel)="slideEnd()"
+            (keydown)="slideKey($event)"
+          >
+            @if (done()) {
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  class="tick"
+                  d="M5 12.5l4.6 4.6L19 7.4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M8 6l6 6-6 6M13 6l6 6-6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+          </div>
+        </div>
+        <button type="button" class="modal__cancel" [disabled]="done()" (click)="cancelReset()">
+          {{ 'bingoCards.play.cancel' | translate }}
+        </button>
+      </div>
+    </div>
+  }
+</div>

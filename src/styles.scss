@@ -9,6 +9,30 @@
   --color-taupe: #b1a094;
   --font-display: 'Cormorant Garamond', serif;
   --font-body: 'Jost', sans-serif;
+
+  // Dark theme of the /bingo operator page, derived from the palette above.
+  --bingo-bg: #0e0b0a;
+  --bingo-surface: #1a1512;
+  --bingo-surface-2: #241d19;
+  --bingo-border: #6f5c4f;
+  --bingo-control-border: #86705f;
+  --bingo-text: #f4ede4;
+  --bingo-text-muted: #b1a094;
+  --bingo-on-accent: #140e0c;
+  --bingo-accent-brown: var(--color-primary);
+  --bingo-accent-pink: var(--color-accent);
+  --bingo-accent-gold: #e9d5a8;
+}
+
+// The bingo card sheets print on plain white paper, without the site's stationery background.
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  body::before {
+    display: none !important;
+  }
 }
 
 *,

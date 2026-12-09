@@ -1,0 +1,197 @@
+// A fixed full-screen surface, which covers the public site's stationery background.
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  background: radial-gradient(ellipse at 50% 0%, #1d1613, var(--bingo-bg) 65%);
+  color: var(--bingo-text);
+  color-scheme: dark;
+}
+
+:host ::ng-deep :focus-visible {
+  outline: 3px solid var(--bingo-accent-gold);
+  outline-offset: 2px;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 0.35rem 1rem 0.2rem;
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    // Same lettering as the B I N G O column headings.
+    font-weight: 600;
+    font-size: clamp(1.5rem, 4vh, 2.6rem);
+    line-height: 1.2;
+  }
+
+  .date {
+    margin: 0;
+    color: var(--bingo-accent-brown);
+    letter-spacing: 0.18em;
+  }
+}
+
+button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--bingo-control-border);
+  border-radius: 8px;
+  background: var(--bingo-surface-2);
+  color: var(--bingo-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.drawer-toggle,
+.drawer-close {
+  display: none;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0.2rem 1rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--bingo-accent-gold);
+  border-radius: 8px;
+  background: var(--bingo-surface);
+}
+
+.content {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: clamp(15rem, 18vw, 22rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.25rem 0.75rem 0.5rem;
+}
+
+.side {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  app-bingo-recent-panel {
+    flex: 1;
+  }
+}
+
+app-bingo-control-bar {
+  position: relative;
+  // Above the reveal scrim, so Undo and Pause stay usable and visible.
+  z-index: 25;
+  transition:
+    margin-bottom 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s ease;
+}
+
+:host(.idle) {
+  cursor: none;
+
+  // A negative margin slides the bar off screen and lets the board grow into its row.
+  app-bingo-control-bar {
+    margin-bottom: calc(-1 * var(--bingo-bar-height, 0px));
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .toast-region {
+    bottom: 1.5rem;
+  }
+}
+
+.toast-region {
+  position: fixed;
+  bottom: 6rem;
+  left: 50%;
+  z-index: 26;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  transform: translateX(-50%);
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  border: 1px solid var(--bingo-accent-brown);
+  border-radius: 10px;
+  background: var(--bingo-surface);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  app-bingo-control-bar {
+    transition: none;
+  }
+}
+
+// Phone and small tablet portrait: the side panel is a drawer and the board scrolls.
+@media (max-width: 899px) {
+  .top {
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .drawer-toggle,
+  .drawer-close {
+    display: inline-flex;
+  }
+
+  .content {
+    display: block;
+    overflow: auto;
+  }
+
+  .side {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 27;
+    width: min(21rem, 90vw);
+    padding: 0.75rem;
+    background: var(--bingo-bg);
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.6);
+    visibility: hidden;
+    transform: translateX(-105%);
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s;
+
+    &.open {
+      visibility: visible;
+      transform: none;
+    }
+  }
+
+  .drawer-close {
+    justify-content: center;
+  }
+}

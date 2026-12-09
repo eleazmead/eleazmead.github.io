@@ -1,65 +1,111 @@
-<section class="hero" id="hero">
+<section class="hero" id="hero" [class.hero--after]="isAfterWedding()">
   <video #backdropVideo class="hero__backdrop" muted autoplay loop playsinline aria-hidden="true">
-    <source [src]="config.assets.heroBackdropWebm" type="video/webm" />
-    <source [src]="config.assets.heroBackdropMp4" type="video/mp4" />
+    <source [src]="backdropWebm" type="video/webm" />
+    <source [src]="backdropMp4" type="video/mp4" />
   </video>
   <div class="hero__veil" aria-hidden="true"></div>
 
-  <div class="hero__content">
-    <p class="hero__date fade-in">{{ 'couple.weddingDate' | translate }}</p>
-
-    <div class="hero__names fade-in">
-      <span class="hero__name">
-        <span class="hero__surname">{{ 'couple.surname1' | translate }}</span>
-        <span>{{ 'couple.name1' | translate }}</span>
-      </span>
-      <span class="hero__ampersand">&amp;</span>
-      <span class="hero__name">
-        <span class="hero__surname">{{ 'couple.surname2' | translate }}</span>
-        <span>{{ 'couple.name2' | translate }}</span>
-      </span>
+  @if (isAfterWedding()) {
+    <div class="hero__after fade-in">
+      <p class="hero__after-message" [style.visibility]="guestNameLoading() ? 'hidden' : 'visible'">
+        {{ afterMessage() }}
+      </p>
+      <p class="hero__after-signature">
+        {{ 'couple.name1' | translate }} &amp; {{ 'couple.name2' | translate }}
+        <span>{{ 'weddingDay.afterDate' | translate }}</span>
+      </p>
     </div>
+  } @else {
+    <div class="hero__content">
+      <p class="hero__date fade-in">{{ dateLine() }}</p>
 
-    <div class="hero__divider"></div>
-
-    <p class="hero__headline fade-in fade-in--d1">
-      @if (guestHeadlineName()) {
-        {{ headlineTemplate().replace('{0}', guestHeadlineName()!) }}
-      } @else if (guestNameLoading()) {
-        {{ loadingHeadline() }}
-      } @else if (!hasInvitationHash()) {
-        {{ noInputHeadline() }}
-      } @else {
-        {{ unpersonalizedHeadline() }}
-      }
-    </p>
-    <div class="hero__details fade-in fade-in--d2">
-      <div class="hero__events">
-        <p>
-          <span>{{ 'hero.ceremonyLabel' | translate }}</span>
-          <em>{{ 'hero.ceremonyTime' | translate }}</em>
-          <strong>{{ 'couple.ceremonyVenue' | translate }}</strong>
-        </p>
-        <p>
-          <span>{{ 'hero.receptionLabel' | translate }}</span>
-          <em>{{ 'hero.receptionTime' | translate }}</em>
-          <strong>{{ 'couple.receptionVenue' | translate }}</strong>
-        </p>
+      <div class="hero__names fade-in">
+        <span class="hero__name">
+          <span class="hero__surname">{{ 'couple.surname1' | translate }}</span>
+          <span>{{ 'couple.name1' | translate }}</span>
+        </span>
+        <span class="hero__ampersand">&amp;</span>
+        <span class="hero__name">
+          <span class="hero__surname">{{ 'couple.surname2' | translate }}</span>
+          <span>{{ 'couple.name2' | translate }}</span>
+        </span>
       </div>
+
+      <div class="hero__divider"></div>
+
+      <p class="hero__headline fade-in fade-in--d1">
+        @if (guestHeadlineName()) {
+          {{ headlineTemplate().replace('{0}', guestHeadlineName()!) }}
+        } @else if (guestNameLoading()) {
+          {{ loadingHeadline() }}
+        } @else if (!hasInvitationHash()) {
+          {{ noInputHeadline() }}
+        } @else {
+          {{ unpersonalizedHeadline() }}
+        }
+      </p>
+      <div class="hero__details fade-in fade-in--d2">
+        <div class="hero__events">
+          <p>
+            <span>{{
+              (isWeddingDay() ? 'weddingDay.ceremonyToday' : 'hero.ceremonyLabel') | translate
+            }}</span>
+            <em>{{ 'hero.ceremonyTime' | translate }}</em>
+            <strong>{{ 'couple.ceremonyVenue' | translate }}</strong>
+          </p>
+          <p>
+            <span>{{
+              (isWeddingDay() ? 'weddingDay.receptionToday' : 'hero.receptionLabel') | translate
+            }}</span>
+            <em>{{ 'hero.receptionTime' | translate }}</em>
+            <strong>{{ 'couple.receptionVenue' | translate }}</strong>
+          </p>
+        </div>
+      </div>
+      @if (guide(); as g) {
+        <div class="hero__live fade-in fade-in--d3" aria-live="polite">
+          <p class="hero__live-label">
+            <span class="hero__live-dot" [class.hero__live-dot--idle]="!g.isLive"></span>
+            {{ (g.isLive ? 'weddingDay.happeningNow' : 'weddingDay.upNext') | translate }}
+          </p>
+          <p class="hero__live-title">
+            <span class="hero__live-time">{{ g.time }}</span>
+            {{ 'weddingTimeline.events.' + g.id + '.title' | translate }}
+          </p>
+          <p class="hero__live-desc">
+            {{ g.descriptionKey | translate }}
+          </p>
+          @if (g.venue) {
+            <p class="hero__live-where">
+              <span>{{ 'weddingDay.where' | translate }}</span> {{ g.venue }}
+            </p>
+          }
+          @if (g.isLive && g.nextId) {
+            <p class="hero__live-next">
+              <span>{{ 'weddingDay.next' | translate }}</span>
+              {{ g.nextTime }} - {{ 'weddingTimeline.events.' + g.nextId + '.title' | translate }}
+            </p>
+          }
+          <a href="#wedding-timeline" class="hero__live-link" (click)="seeTimeline($event)">{{
+            'weddingDay.seeTimeline' | translate
+          }}</a>
+        </div>
+      } @else {
+        <a
+          class="hero__calendar"
+          [class.hero__calendar--above]="showHeroCta()"
+          href="#"
+          (click)="addToCalendar($event)"
+          >{{ 'hero.addToCalendar' | translate }}</a
+        >
+        @if (showHeroCta()) {
+          <a href="#rsvp" class="hero__cta fade-in fade-in--d4" (click)="scrollToRsvp($event)">
+            {{ 'hero.cta' | translate }}
+          </a>
+        }
+      }
     </div>
-    <a
-      class="hero__calendar"
-      [class.hero__calendar--above]="showHeroCta()"
-      href="#"
-      (click)="addToCalendar($event)"
-      >{{ 'hero.addToCalendar' | translate }}</a
-    >
-    @if (showHeroCta()) {
-      <a href="#rsvp" class="hero__cta fade-in fade-in--d4" (click)="scrollToRsvp($event)">
-        {{ 'hero.cta' | translate }}
-      </a>
-    }
-  </div>
+  }
 
   <a
     [attr.href]="shouldMoveRsvpCta() ? '#guest-letter' : '#our-story'"

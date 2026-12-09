@@ -105,14 +105,11 @@
   margin: 0;
 }
 
+// One card per guest (PayNow for local, BDO for international): centred, not a full-width band.
 .questions-answers__gift-options {
   display: grid;
-  align-items: center;
-  gap: 1rem;
-
-  @media (min-width: 760px) {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  }
+  grid-template-columns: minmax(0, 22rem);
+  justify-content: center;
 }
 
 .questions-answers__gift-option {
@@ -140,7 +137,7 @@
 
 .questions-answers__gift-qr,
 .questions-answers__gift-qr-placeholder {
-  width: min(100%, 11rem);
+  width: min(100%, 13rem);
   aspect-ratio: 1;
   border: 0.45rem solid rgba(255, 255, 255, 0.9);
   background: #fff;
@@ -190,15 +187,6 @@
     overflow-wrap: anywhere;
     font-weight: 400;
   }
-}
-
-.questions-answers__gift-separator {
-  justify-self: center;
-  color: var(--color-primary);
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-style: italic;
-  line-height: 1;
 }
 
 .questions-answers__gift-bank-transfer {

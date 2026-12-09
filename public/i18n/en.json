@@ -249,7 +249,8 @@
       "break": {
         "time": "",
         "title": "An Important Note",
-        "description": "There will be two and a half hours of free time between the ceremony and dinner reception. Please feel free to relax, explore nearby attractions, or return to your accommodation to freshen up before the evening celebration."
+        "description": "There will be 2 hours and 30 minutes of free time between the ceremony and dinner reception. Please feel free to relax, explore nearby attractions, or return to your accommodation to freshen up before the evening celebration.",
+        "descriptionLocal": "There will be 2 hours and 30 minutes of free time between the ceremony and dinner reception. Please feel free to spend this time as you wish, then join us for the evening celebration."
       },
       "guestArrival": {
         "time": "6:00 PM",
@@ -319,7 +320,6 @@
       "comfort": {
         "heading": "For additional comfort and convenience",
         "hotels": {
-          "lyfFunan": "lyf Funan Singapore",
           "carlton": "Carlton Hotel Singapore"
         }
       }
@@ -372,7 +372,6 @@
         "accountNameLabel": "ACCOUNT NAME",
         "accountNumberLabel": "ACCOUNT NUMBER",
         "mobileNumberLabel": "MOBILE NUMBER",
-        "or": "or",
         "bankTransfer": "Bank Transfer: Details available upon request.",
         "philippinesQrAlt": "BDO QR code for wedding gift details",
         "singaporeQrAlt": "PayNow QR code for wedding gift details",
@@ -380,7 +379,7 @@
       },
       "AccomRecommendations": {
         "question": "Where can you suggest we stay?",
-        "answer": "We recommend staying around Bencoolen, Bugis, or City Hall, as these areas are conveniently located between St. Joseph’s Church and our reception venue at The Fullerton Hotel. Some suitable options include Hotel Mi Bencoolen, V Hotel Bencoolen, and ibis Singapore on Bencoolen for more budget-conscious stays, as well as lyf Funan Singapore and Carlton Hotel Singapore for guests who prefer additional comfort and convenience. These hotels are located in central, well-connected areas with easy access to public transportation, dining, and other amenities. Accommodation will not be arranged by the couple, so we kindly encourage guests to compare rates and book early, as prices and availability may vary."
+        "answer": "We recommend staying around Bencoolen, Bugis, or City Hall, as these areas are conveniently located between St. Joseph’s Church and our reception venue at The Fullerton Hotel. Some suitable options include Hotel Mi Bencoolen, V Hotel Bencoolen, and ibis Singapore on Bencoolen for more budget-conscious stays, as well as Carlton Hotel Singapore for guests who prefer additional comfort and convenience. These hotels are located in central, well-connected areas with easy access to public transportation, dining, and other amenities. Accommodation will not be arranged by the couple, so we kindly encourage guests to compare rates and book early, as prices and availability may vary."
       }
     }
   },
@@ -431,6 +430,7 @@
     "loginTitle": "Admin Access",
     "passwordPlaceholder": "Enter password",
     "signIn": "Sign in",
+    "bingoCards": "Bingo cards",
     "loginError": "Incorrect password.",
     "loginNetworkError": "Could not reach the server. Please try again.",
     "logout": "Log out",
@@ -476,5 +476,425 @@
     "noValue": "-",
     "exportSheetName": "RSVP",
     "exportFilenamePrefix": "EleazMeadRSVP"
+  },
+  "weddingDay": {
+    "todayDate": "Today, {0}",
+    "ceremonyToday": "Wedding Mass Ceremony today at 2:00 PM",
+    "receptionToday": "Wedding Dinner Reception today at 6:00 PM",
+    "happeningNow": "Happening now",
+    "upNext": "Up next",
+    "next": "Next:",
+    "where": "Where:",
+    "seeTimeline": "See wedding timeline",
+    "afterMessage": "We are now married! Thank you for all the love and kindness you have shown us. We will keep it in our hearts as we begin our journey together.",
+    "afterDate": "16 January 2027",
+    "afterMessageAttended": "{0}, we are now married! Thank you for being there and celebrating with us in person. Having you with us made our day even more special, and we will keep it in our hearts as we begin our journey together.",
+    "afterMessageAbsent": "{0}, we are now married! Thank you for supporting us and keeping us in your thoughts, even from afar. Your love reached us all the same, and we will keep it in our hearts as we begin our journey together."
+  },
+  "bingoCards": {
+    "pageTitle": "Bingo Card Printing",
+    "loginTitle": "Bingo cards",
+    "title": "Bingo card printing",
+    "subtitle": "Design, number and print bingo cards, each with its own checkable serial.",
+    "backToAdmin": "Back to admin",
+    "previous": "Back",
+    "next": "Next",
+    "colorInvalid": "Enter a colour as #RRGGBB (for example #b8957e).",
+    "steps": {
+      "cards": "Cards",
+      "design": "Design",
+      "paper": "Paper",
+      "print": "Print"
+    },
+    "cards": {
+      "heading": "How many cards",
+      "count": "Number of unique cards",
+      "countHelp": "Between 1 and {0}. Every card gets its own numbers and serial."
+    },
+    "free": {
+      "heading": "Free slot",
+      "help": "Drag the free slot to any square, or click a square. It holds no number.",
+      "text": "Free slot text",
+      "reset": "Center",
+      "cell": "Row {0}, column {1}"
+    },
+    "design": {
+      "template": "Design",
+      "colors": "Colours",
+      "text": "Text",
+      "headerText": "Header text",
+      "footerText": "Footer text",
+      "cellContent": "What each square shows",
+      "images": "Images",
+      "monogram": "Monogram or logo",
+      "monogramHelp": "Optional. JPG, PNG or WebP, up to 8 MB. A transparent PNG works best.",
+      "chooseImage": "Choose image",
+      "remove": "Remove",
+      "corner": "Corner",
+      "watermark": "Background image",
+      "watermarkHelp": "Optional. Shown faintly behind the numbers.",
+      "opacity": "Strength"
+    },
+    "qr": {
+      "infoLabel": "What the QR code is for",
+      "info": "Scanning it with a phone camera opens a page that confirms the card was issued by this system and shows its numbers. Handy for checking a bingo claim without typing the serial.",
+      "enable": "Add a QR code to each card",
+      "heading": "QR code",
+      "styles": {
+        "classic": "Classic",
+        "pearls": "Pearls",
+        "flow": "Flow",
+        "ribbon": "Ribbon",
+        "diamond": "Diamond",
+        "hearts": "Hearts"
+      },
+      "colors": {
+        "code": "Code",
+        "eyes": "Corner eyes",
+        "back": "Background"
+      },
+      "matchCard": "Match card colours",
+      "lowContrast": "These colours may not scan. Use a dark code on a light background.",
+      "small": "The QR code prints {0} mm wide and may not scan. Fit fewer cards on a sheet."
+    },
+    "templates": {
+      "lace": "Classic Lace",
+      "editorial": "Editorial",
+      "blush": "Blush Wash",
+      "frame": "Monogram Frame",
+      "noir": "Noir"
+    },
+    "presets": {
+      "site": "Wedding",
+      "blush": "Blush",
+      "mono": "Mono",
+      "noir": "Noir"
+    },
+    "colors": {
+      "ink": "Text and lines",
+      "paper": "Card background",
+      "accent": "Accent"
+    },
+    "cellContents": {
+      "both": "Number and word",
+      "number": "Number only",
+      "word": "Word only"
+    },
+    "corners": {
+      "top-left": "Top left",
+      "top-right": "Top right",
+      "bottom-left": "Bottom left",
+      "bottom-right": "Bottom right"
+    },
+    "imageErrors": {
+      "type": "Use a JPG, PNG or WebP image.",
+      "size": "That image is over 8 MB.",
+      "unreadable": "That image could not be read."
+    },
+    "paper": {
+      "heading": "Paper and layout",
+      "size": "Paper size",
+      "orientation": "Orientation",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "perPage": "Cards per sheet",
+      "margin": "Page margin (mm)",
+      "gutter": "Space between cards (mm)",
+      "cutGuides": "Print cut guides",
+      "cutHelp": "Guides run through the middle of the space between cards and just outside the outer cards, so a cut never touches a card border.",
+      "layout": "{0} x {1} cards per sheet, each about {2} x {3} mm.",
+      "pages": "{0} sheets for {1} cards.",
+      "unused": "{0} slot(s) on each full sheet stay empty.",
+      "marginRaised": "Margin raised to {0} mm so the cut guides fit.",
+      "small": "Number squares are only {0} mm: hard to read. Try fewer cards per sheet or larger paper."
+    },
+    "print": {
+      "heading": "Generate and print",
+      "help": "Serial numbers are issued when you generate. Changing the design or paper afterwards keeps the same cards.",
+      "generate": "Generate {0} cards",
+      "regenerate": "Generate new cards",
+      "generating": "Generating",
+      "generated": "{0} cards generated on {1} sheets (batch {2}).",
+      "stale": "The number of cards or the free slot changed. Generate again to print.",
+      "firstSerial": "First serial:",
+      "verifyAt": "Anyone can check a card at:",
+      "print": "Print",
+      "pdf": "Save as PDF",
+      "quality": "PDF quality",
+      "dpi": "{0} dpi",
+      "exporting": "Preparing page {0} of {1}",
+      "printHelp": "In the print dialog choose the same paper size, set margins to None and scale to 100%."
+    },
+    "preview": {
+      "heading": "Preview",
+      "sampleNote": "Sample numbers and serials. Real ones are issued when you generate.",
+      "page": "Sheet {0} of {1}",
+      "limit": "Showing the first {0} of {1} sheets. Print and PDF include all of them."
+    },
+    "errors": {
+      "no-token": "The password was accepted, but the Apps Script is an older version that does not issue session tokens. Redeploy scripts/google-apps-script.js as a NEW version, then sign in again.",
+      "signOut": "Sign out",
+      "config": "The bingo columns cannot make cards. Check the bingo config file.",
+      "unauthorized": "Your admin session has ended. Sign in again.",
+      "bad-request": "The request was refused. Check the number of cards.",
+      "unavailable": "The serial service could not be reached. Check the connection and that the latest Apps Script is deployed.",
+      "invalid-response": "The serial service returned something unexpected. Nothing was printed.",
+      "export": "The PDF could not be made. Try a lower quality or fewer cards."
+    },
+    "verify": {
+      "pageTitle": "Check a bingo card",
+      "title": "Check a bingo card",
+      "subtitle": "Enter the serial number printed at the bottom of a card.",
+      "serialLabel": "Serial number",
+      "check": "Check",
+      "checking": "Checking",
+      "serial": "Serial",
+      "batch": "Batch",
+      "cardNumber": "Card number",
+      "compare": "This is the card that serial belongs to. Its numbers should match the printed card.",
+      "valid": {
+        "title": "Valid card",
+        "body": "This serial was issued by this system."
+      },
+      "invalid": {
+        "title": "Not valid",
+        "body": "This serial was not issued by this system. The card may be a copy or altered."
+      },
+      "malformed": {
+        "title": "Not a serial",
+        "body": "A serial looks like EM-XXXX-XXXXX-XXXX-XXXX. Check for a typing mistake."
+      },
+      "unavailable": {
+        "title": "Could not check",
+        "body": "The verification service could not be reached. Try again in a moment."
+      },
+      "layoutNote": "The layout and styling below are a plain template, so they may differ from your printed card. The card itself carries the same numbers and words in the same squares, with the same free square and serial.",
+      "sample": {
+        "title": "Sample card",
+        "body": "This is a made-up card for trying this page and the game. Its serial was not issued by this system."
+      }
+    },
+    "header": {
+      "font": "Header font",
+      "weight": "Header weight",
+      "size": "Header size",
+      "templateDefault": "Template default",
+      "prints": "Prints at about {0} pt on the chosen paper.",
+      "limited": "That is the largest that fits on one line.",
+      "weights": {
+        "w300": "Light",
+        "w400": "Regular",
+        "w500": "Medium",
+        "w600": "Semibold",
+        "w700": "Bold",
+        "w800": "Extra bold"
+      }
+    },
+    "play": {
+      "button": "Play",
+      "title": "Play bingo",
+      "close": "Close",
+      "stamps": "Stamps",
+      "shape": "Stamp",
+      "ink": "Ink",
+      "hint": "Tap a number to stamp it. Only your latest stamp can be taken back, with Undo or by tapping it again.",
+      "undo": "Undo",
+      "reset": "Reset",
+      "resetTitle": "Clear your stamps?",
+      "resetBody": "Same card, same numbers. Only your stamps are removed, and this can't be undone.",
+      "slide": "Slide to reset",
+      "slideLabel": "Slide all the way to reset your stamps",
+      "cancel": "Keep my stamps",
+      "icons": {
+        "heart": "Heart",
+        "flower": "Flower",
+        "star": "Star",
+        "sparkle": "Sparkle",
+        "dot": "Dot",
+        "diamond": "Diamond",
+        "check": "Tick",
+        "cross": "Cross"
+      },
+      "colors": {
+        "red": "Rose red",
+        "blush": "Blush",
+        "gold": "Gold",
+        "taupe": "Taupe",
+        "ink": "Ink"
+      },
+      "continue": "Continue playing",
+      "resetDone": "Stamps cleared",
+      "showStamps": "Show stamps",
+      "hideStamps": "Hide stamps"
+    },
+    "testCard": "Test card"
+  },
+  "bingo": {
+    "pageTitle": "Wedding Bingo",
+    "boardLabel": "Bingo board",
+    "draw": "Draw",
+    "drawing": "Drawing",
+    "autoStart": "Start auto draw",
+    "autoPause": "Pause auto draw",
+    "resume": "Resume",
+    "delay": "Auto draw delay",
+    "seconds": "{0} s",
+    "secondsUnit": "s",
+    "continue": "Continue",
+    "revealManual": "Manual",
+    "revealManualHint": "Stays up until you press Space. Hand-drawn numbers only: auto draw uses 2 s.",
+    "reveal": {
+      "continueHint": "Press Space to continue",
+      "replayHint": "Press Space to close"
+    },
+    "tips": {
+      "draw": "Draws the next number, shows it large, then marks it on the board. With a Manual reveal, press again to dismiss the card, then once more to draw.",
+      "auto": "Draws numbers on its own, one after another. Drawing by hand, undo or opening Settings pauses it.",
+      "delay": "How many seconds auto draw waits after a number has landed before drawing the next one. 3 to 60.",
+      "reveal": "How long each drawn number stays enlarged before it flies to the board: 1 to 8 seconds, or Manual, which waits for Space. Manual applies to hand-drawn numbers only; auto draw uses 2 seconds.",
+      "layouts": {
+        "tote": "Five columns under B I N G O, with every word visible. The best all-round view.",
+        "rows": "Five horizontal rows, one for each letter, with every word visible.",
+        "mystery": "A wall of numbers in order. Each word stays hidden until its tile is drawn and flips over.",
+        "story": "A winding path with one themed chapter for each letter. Words appear as they are drawn.",
+        "balls": "Rows of bingo balls, one for each letter. Words appear as they are drawn."
+      },
+      "pattern": "Choose the shape guests need to complete. It is a visual guide only: winning cards are not checked here.",
+      "undo": "Removes the last drawn number from the board. You have a few seconds to redo it.",
+      "reset": "Starts a new game by clearing every drawn number. You will be asked to type a word to confirm.",
+      "sound": "A short chime when each number is revealed.",
+      "display": "Hides this bar after a few seconds without movement. Move the pointer or press a key to bring it back.",
+      "fullscreen": "Fills the whole screen, which suits a projector. Press Esc to leave.",
+      "settings": "Recent list length, chime, backup and restore, words and saved data.",
+      "help": "Shows the keyboard shortcuts.",
+      "statusTitle": "Saved progress",
+      "status": "The game is saved in this browser as you play, so a refresh does not lose it."
+    },
+    "nextIn": "Next draw in {0} s",
+    "revealTime": "Reveal time",
+    "layout": "Board layout",
+    "pattern": "Target pattern",
+    "undo": "Undo last draw",
+    "reset": "Reset game",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off",
+    "fullscreenEnter": "Enter fullscreen",
+    "fullscreenExit": "Exit fullscreen",
+    "displayOn": "Auto-hide controls",
+    "displayOff": "Keep controls visible",
+    "settings": "Settings",
+    "help": "Keyboard shortcuts",
+    "saved": "Saved",
+    "saving": "Saving",
+    "notSaved": "Not saved",
+    "counter": "Drawn {0} / {1}",
+    "complete": "All {0} numbers drawn",
+    "state": {
+      "drawn": "drawn",
+      "undrawn": "not drawn",
+      "latest": "latest draw"
+    },
+    "recent": {
+      "title": "Recently drawn",
+      "empty": "No numbers drawn yet",
+      "size": "Rows shown",
+      "all": "All",
+      "close": "Close",
+      "justNow": "just now"
+    },
+    "patternCaption": "First to complete this pattern shouts BINGO",
+    "free": "F",
+    "patterns": {
+      "heart": "Heart",
+      "line": "Any Line",
+      "corners": "Four Corners",
+      "x": "X",
+      "plus": "Plus",
+      "frame": "Picture Frame",
+      "stamp": "Postage Stamp",
+      "diamond": "Small Diamond",
+      "t": "Letter T",
+      "blackout": "Blackout"
+    },
+    "layouts": {
+      "tote": "Tote Board",
+      "rows": "Row Strips",
+      "mystery": "Mystery Wall",
+      "story": "Story Path",
+      "balls": "Ball Rack"
+    },
+    "toast": {
+      "undone": "Undid {0}",
+      "redo": "Redo",
+      "external": "Updated from another tab"
+    },
+    "lock": {
+      "message": "Another tab is controlling this game",
+      "takeControl": "Take control"
+    },
+    "banner": {
+      "notSaved": "Progress is not being saved in this browser",
+      "download": "Download backup",
+      "corrupt": "Saved data could not be read. A new game was started.",
+      "recovered": "Saved data could not be read. The last good copy was restored.",
+      "future": "Saved data is from a newer version of this page. It has not been changed.",
+      "downloadRaw": "Download the saved data",
+      "dismiss": "Dismiss"
+    },
+    "resetDialog": {
+      "body": "This clears every drawn number. It cannot be undone.",
+      "confirmWord": "RESET",
+      "typeToConfirm": "Type {0} to confirm",
+      "alsoSettings": "Also reset settings to defaults",
+      "cancel": "Cancel"
+    },
+    "keys": {
+      "draw": "Draw",
+      "auto": "Start or pause auto draw",
+      "undo": "Undo last draw",
+      "fullscreen": "Fullscreen",
+      "layout": "Next layout",
+      "pattern": "Next pattern"
+    },
+    "panel": {
+      "close": "Close",
+      "sound": "Chime on reveal",
+      "advanced": "Advanced",
+      "scripted": "Scripted order",
+      "scriptedHelp": "Paste up to 75 different numbers from 1 to 75. Draws follow them in order, then continue at random.",
+      "sequence": "Sequence",
+      "loadFile": "Load from file",
+      "apply": "Apply",
+      "useRandom": "Use random order",
+      "scriptActive": "Scripted order is on: {0} numbers",
+      "scriptInvalid": "Enter 1 to 75 different whole numbers from 1 to 75.",
+      "words": "Words",
+      "customWords": "Custom words",
+      "loadWords": "Load words config (JSON)",
+      "preview": "{0} words, for example {1}",
+      "useWords": "Use these words",
+      "resetWords": "Reset to bundled words",
+      "wordsNotSaved": "Applied for this visit only: it could not be saved.",
+      "invalidFile": "This file cannot be used:",
+      "backup": "Backup",
+      "restore": "Restore from backup",
+      "restoreConfirm": "Replace the current game with this backup ({0} draws)?",
+      "replace": "Replace",
+      "restored": "Backup restored",
+      "restoreFailed": "This backup cannot be restored:",
+      "data": "Data",
+      "clear": "Clear all bingo data",
+      "clearConfirm": "This removes every saved draw, setting and custom word for this page. It cannot be undone.",
+      "clearNow": "Clear everything"
+    },
+    "error": {
+      "title": "The bingo words file has problems",
+      "intro": "Fix bingo.config.json and deploy again. No game has been started.",
+      "number": "Number",
+      "field": "Field",
+      "problem": "Problem"
+    },
+    "moreControls": "Show controls",
+    "fewerControls": "Hide controls"
   }
 }

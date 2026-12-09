@@ -21,6 +21,7 @@ export interface GuestRow {
   userAgent: string;
   imageUrl: string;
   imageCaption: string;
+  international: string;
 }
 
 export type MealChoice = 'beef' | 'fish';

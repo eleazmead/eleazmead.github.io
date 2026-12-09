@@ -1,0 +1,792 @@
+<div class="bc">
+  <header class="bc__top no-print">
+    <div>
+      <h1 class="bc__title">{{ 'bingoCards.title' | translate }}</h1>
+      <p class="bc__subtitle">{{ 'bingoCards.subtitle' | translate }}</p>
+    </div>
+    <div class="bc__top-actions">
+      <a class="bc__btn bc__btn--ghost" routerLink="/admin">
+        <svg class="bc__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M19 12H5m6-6-6 6 6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        {{ 'bingoCards.backToAdmin' | translate }}
+      </a>
+      <!-- A made-up card that skips the backend, opened in a new tab so this wizard keeps its place. -->
+      <a
+        class="bc__btn bc__btn--ghost"
+        routerLink="/bingo/verify/test"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg class="bc__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M9 3h6M10 3v6.2L5.2 17.5A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-3L14 9.2V3M7.6 15h8.8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        {{ 'bingoCards.testCard' | translate }}
+      </a>
+      <button class="bc__btn bc__btn--ghost" type="button" (click)="logout()">
+        <svg class="bc__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m6-13 5 5-5 5m5-5H10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        {{ 'admin.logout' | translate }}
+      </button>
+    </div>
+  </header>
+
+  <nav class="bc__steps no-print" [attr.aria-label]="'bingoCards.title' | translate">
+    @for (name of steps; track name; let i = $index) {
+      <button
+        type="button"
+        class="bc__step"
+        [class.bc__step--active]="step() === name"
+        [class.bc__step--done]="i < stepIndex()"
+        [attr.aria-current]="step() === name ? 'step' : null"
+        (click)="go(name)"
+      >
+        <span class="bc__step-num">{{ i + 1 }}</span>
+        {{ 'bingoCards.steps.' + name | translate }}
+      </button>
+    }
+  </nav>
+
+  <div class="bc__layout">
+    <section
+      class="bc__panel no-print"
+      [attr.aria-label]="'bingoCards.steps.' + step() | translate"
+    >
+      @if (!columnsOk()) {
+        <p class="bc__note bc__note--error" role="alert">
+          {{ 'bingoCards.errors.config' | translate }}
+        </p>
+      }
+
+      @switch (step()) {
+        @case ('cards') {
+          <h2 class="bc__h">{{ 'bingoCards.cards.heading' | translate }}</h2>
+          <label class="bc__field">
+            <span>{{ 'bingoCards.cards.count' | translate }}</span>
+            <input
+              type="number"
+              inputmode="numeric"
+              min="1"
+              [max]="maxCards"
+              step="1"
+              [value]="count()"
+              (change)="setCount($any($event.target).value); $any($event.target).value = count()"
+            />
+            <small>{{ 'bingoCards.cards.countHelp' | translate | bingoFill: maxCards }}</small>
+          </label>
+
+          <h2 class="bc__h">{{ 'bingoCards.free.heading' | translate }}</h2>
+          <p class="bc__help">{{ 'bingoCards.free.help' | translate }}</p>
+          <div
+            class="freegrid"
+            role="group"
+            [attr.aria-label]="'bingoCards.free.heading' | translate"
+          >
+            @for (letter of letters(); track $index) {
+              <span class="freegrid__letter" aria-hidden="true">{{ letter }}</span>
+            }
+            @for (index of gridIndexes; track index) {
+              <button
+                type="button"
+                class="freegrid__cell"
+                [class.freegrid__cell--free]="index === freeSlot()"
+                [class.freegrid__cell--target]="dragging() && index !== freeSlot()"
+                [attr.aria-label]="cellLabel(index)"
+                [attr.aria-pressed]="index === freeSlot()"
+                [attr.draggable]="index === freeSlot() ? 'true' : null"
+                (click)="setFree(index)"
+                (dragstart)="onDragStart($event)"
+                (dragend)="onDragEnd()"
+                (dragover)="onDragOver($event)"
+                (drop)="onDrop($event, index)"
+              >
+                @if (index === freeSlot()) {
+                  <span class="freegrid__label">{{ design().freeText }}</span>
+                }
+              </button>
+            }
+          </div>
+          <div class="bc__row">
+            <label class="bc__field bc__field--grow">
+              <span>{{ 'bingoCards.free.text' | translate }}</span>
+              <input
+                type="text"
+                maxlength="16"
+                [value]="design().freeText"
+                (input)="setText('freeText', $any($event.target).value)"
+              />
+            </label>
+            <button type="button" class="bc__btn bc__btn--ghost" (click)="setFree(12)">
+              {{ 'bingoCards.free.reset' | translate }}
+            </button>
+          </div>
+        }
+
+        @case ('design') {
+          <h2 class="bc__h">{{ 'bingoCards.design.template' | translate }}</h2>
+          <div
+            class="templates"
+            role="radiogroup"
+            [attr.aria-label]="'bingoCards.design.template' | translate"
+          >
+            @for (id of templates; track id) {
+              <button
+                type="button"
+                class="template"
+                role="radio"
+                [attr.aria-checked]="design().template === id"
+                [class.template--on]="design().template === id"
+                (click)="setTemplate(id)"
+              >
+                <app-bingo-scaled
+                  [widthMm]="sampleSize.width"
+                  [heightMm]="sampleSize.height"
+                  [scale]="thumbScale"
+                >
+                  <app-bingo-card
+                    [design]="templateDesigns()[id]"
+                    [width]="sampleSize.width"
+                    [height]="sampleSize.height"
+                    [cells]="sampleCards()[0].cells"
+                    [serial]="sampleCards()[0].serial"
+                    [letters]="letters()"
+                    [wordOf]="wordOf()"
+                  />
+                </app-bingo-scaled>
+                <span>{{ 'bingoCards.templates.' + id | translate }}</span>
+              </button>
+            }
+          </div>
+
+          <h2 class="bc__h">{{ 'bingoCards.design.colors' | translate }}</h2>
+          <div class="presets">
+            @for (id of presetIds; track id) {
+              <button type="button" class="preset" (click)="setPreset(id)">
+                <span class="preset__dots" aria-hidden="true">
+                  <i [style.background]="presets[id].paper"></i>
+                  <i [style.background]="presets[id].ink"></i>
+                  <i [style.background]="presets[id].accent"></i>
+                </span>
+                {{ 'bingoCards.presets.' + id | translate }}
+              </button>
+            }
+          </div>
+          <div class="colors">
+            @for (key of colorKeys; track key) {
+              <div class="color">
+                <span>{{ 'bingoCards.colors.' + key | translate }}</span>
+                <div class="color__inputs">
+                  <input
+                    type="color"
+                    [value]="hexOf(key)"
+                    [attr.aria-label]="'bingoCards.colors.' + key | translate"
+                    (input)="setColor(key, $any($event.target).value)"
+                  />
+                  <input
+                    type="text"
+                    maxlength="7"
+                    spellcheck="false"
+                    class="color__hex"
+                    [class.color__hex--invalid]="invalidColors().has(key)"
+                    [value]="hexOf(key)"
+                    [attr.aria-label]="('bingoCards.colors.' + key | translate) + ' hex'"
+                    [attr.aria-invalid]="invalidColors().has(key)"
+                    (input)="setColor(key, $any($event.target).value)"
+                  />
+                </div>
+              </div>
+            }
+          </div>
+          @if (invalidColors().size) {
+            <p class="bc__note bc__note--error" role="alert">
+              {{ 'bingoCards.colorInvalid' | translate }}
+            </p>
+          }
+
+          <div class="bc__h-row">
+            <h2 class="bc__h">{{ 'bingoCards.qr.heading' | translate }}</h2>
+            <span class="info">
+              <button
+                type="button"
+                class="info__button"
+                aria-describedby="qr-info"
+                [attr.aria-label]="'bingoCards.qr.infoLabel' | translate"
+                (click)="$any($event.currentTarget).focus()"
+                (keydown.escape)="$any($event.currentTarget).blur()"
+              >
+                i
+              </button>
+              <span class="info__tip" role="tooltip" id="qr-info">
+                {{ 'bingoCards.qr.info' | translate }}
+              </span>
+            </span>
+          </div>
+          <label class="bc__check">
+            <input
+              type="checkbox"
+              [checked]="design().qrEnabled"
+              (change)="setQrEnabled($any($event.target).checked)"
+            />
+            {{ 'bingoCards.qr.enable' | translate }}
+          </label>
+          @if (design().qrEnabled) {
+            <div
+              class="qrstyles"
+              role="radiogroup"
+              [attr.aria-label]="'bingoCards.qr.heading' | translate"
+            >
+              @for (sample of qrSamples(); track sample.id) {
+                <button
+                  type="button"
+                  class="template"
+                  role="radio"
+                  [attr.aria-checked]="design().qrStyle === sample.id"
+                  [class.template--on]="design().qrStyle === sample.id"
+                  (click)="setQrStyle(sample.id)"
+                >
+                  <span
+                    class="qrstyles__code"
+                    [style.background-image]="'url(' + sample.image + ')'"
+                  ></span>
+                  <span>{{ 'bingoCards.qr.styles.' + sample.id | translate }}</span>
+                </button>
+              }
+            </div>
+            <div class="colors">
+              @for (key of qrColorKeys; track key) {
+                <div class="color">
+                  <span>{{ 'bingoCards.qr.colors.' + key | translate }}</span>
+                  <div class="color__inputs">
+                    <input
+                      type="color"
+                      [value]="qrPalette()[key]"
+                      [attr.aria-label]="'bingoCards.qr.colors.' + key | translate"
+                      (input)="setQrColor(key, $any($event.target).value)"
+                    />
+                    <input
+                      type="text"
+                      maxlength="7"
+                      spellcheck="false"
+                      class="color__hex"
+                      [class.color__hex--invalid]="invalidQrColors().has(key)"
+                      [value]="qrPalette()[key]"
+                      [attr.aria-label]="('bingoCards.qr.colors.' + key | translate) + ' hex'"
+                      [attr.aria-invalid]="invalidQrColors().has(key)"
+                      (input)="setQrColor(key, $any($event.target).value)"
+                    />
+                  </div>
+                </div>
+              }
+            </div>
+            @if (invalidQrColors().size) {
+              <p class="bc__note bc__note--error" role="alert">
+                {{ 'bingoCards.colorInvalid' | translate }}
+              </p>
+            }
+            <button
+              type="button"
+              class="bc__btn bc__btn--ghost"
+              [disabled]="qrMatchesCard()"
+              (click)="matchCardQrColors()"
+            >
+              {{ 'bingoCards.qr.matchCard' | translate }}
+            </button>
+            @if (!qrScans()) {
+              <p class="bc__note bc__note--warn" role="status">
+                {{ 'bingoCards.qr.lowContrast' | translate }}
+              </p>
+            }
+          }
+
+          <h2 class="bc__h">{{ 'bingoCards.design.text' | translate }}</h2>
+          <label class="bc__field">
+            <span>{{ 'bingoCards.design.headerText' | translate }}</span>
+            <input
+              type="text"
+              maxlength="60"
+              [value]="design().headerText"
+              (input)="setText('headerText', $any($event.target).value)"
+            />
+          </label>
+          <div class="bc__row">
+            <label class="bc__field bc__field--grow">
+              <span>{{ 'bingoCards.header.font' | translate }}</span>
+              <select
+                [value]="design().headerFont"
+                (change)="setHeaderFont($any($event.target).value)"
+              >
+                <option value="template" [selected]="design().headerFont === 'template'">
+                  {{ 'bingoCards.header.templateDefault' | translate }}
+                </option>
+                @for (id of headerFontIds; track id) {
+                  <option [value]="id" [selected]="design().headerFont === id">
+                    {{ headerFonts[id].name }}
+                  </option>
+                }
+              </select>
+            </label>
+            <label class="bc__field bc__field--grow">
+              <span>{{ 'bingoCards.header.weight' | translate }}</span>
+              <select
+                [value]="design().headerWeight"
+                (change)="setHeaderWeight($any($event.target).value)"
+              >
+                <option value="0" [selected]="design().headerWeight === 0">
+                  {{ 'bingoCards.header.templateDefault' | translate }}
+                </option>
+                @for (weight of headerWeights(); track weight) {
+                  <option
+                    [value]="weight"
+                    [selected]="design().headerWeight !== 0 && headerStyle().weight === weight"
+                  >
+                    {{ 'bingoCards.header.weights.w' + weight | translate }}
+                  </option>
+                }
+              </select>
+            </label>
+          </div>
+          <label class="bc__field">
+            <span>{{ 'bingoCards.header.size' | translate }}: {{ design().headerScale }}%</span>
+            <input
+              type="range"
+              [min]="headerScale.min"
+              [max]="headerScale.max"
+              [step]="headerScale.step"
+              [value]="design().headerScale"
+              (input)="setHeaderScale($any($event.target).value)"
+            />
+            <small>
+              {{ 'bingoCards.header.prints' | translate | bingoFill: headerPrint().points }}
+              @if (headerPrint().limited) {
+                {{ 'bingoCards.header.limited' | translate }}
+              }
+            </small>
+          </label>
+          <label class="bc__field">
+            <span>{{ 'bingoCards.design.footerText' | translate }}</span>
+            <input
+              type="text"
+              maxlength="90"
+              [value]="design().footerText"
+              (input)="setText('footerText', $any($event.target).value)"
+            />
+          </label>
+          <label class="bc__field">
+            <span>{{ 'bingoCards.design.cellContent' | translate }}</span>
+            <select
+              [value]="design().cellContent"
+              (change)="setCellContent($any($event.target).value)"
+            >
+              @for (option of cellContents; track option) {
+                <option [value]="option" [selected]="design().cellContent === option">
+                  {{ 'bingoCards.cellContents.' + option | translate }}
+                </option>
+              }
+            </select>
+          </label>
+
+          <h2 class="bc__h">{{ 'bingoCards.design.images' | translate }}</h2>
+          <div class="upload">
+            <div class="upload__head">
+              <strong>{{ 'bingoCards.design.monogram' | translate }}</strong>
+              <small>{{ 'bingoCards.design.monogramHelp' | translate }}</small>
+            </div>
+            <div class="bc__row">
+              <label class="bc__btn bc__btn--ghost bc__file">
+                {{ 'bingoCards.design.chooseImage' | translate }}
+                <input
+                  #monogramFile
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  (change)="upload('monogramImage', monogramFile)"
+                />
+              </label>
+              @if (design().monogramImage) {
+                <span
+                  class="upload__thumb"
+                  [style.background-image]="'url(' + design().monogramImage + ')'"
+                ></span>
+                <button
+                  type="button"
+                  class="bc__btn bc__btn--ghost"
+                  (click)="clearImage('monogramImage')"
+                >
+                  {{ 'bingoCards.design.remove' | translate }}
+                </button>
+              }
+            </div>
+            @if (design().monogramImage) {
+              <label class="bc__field">
+                <span>{{ 'bingoCards.design.corner' | translate }}</span>
+                <select
+                  [value]="design().monogramCorner"
+                  (change)="setCorner($any($event.target).value)"
+                >
+                  @for (corner of corners; track corner) {
+                    <option [value]="corner" [selected]="design().monogramCorner === corner">
+                      {{ 'bingoCards.corners.' + corner | translate }}
+                    </option>
+                  }
+                </select>
+              </label>
+            }
+          </div>
+          <div class="upload">
+            <div class="upload__head">
+              <strong>{{ 'bingoCards.design.watermark' | translate }}</strong>
+              <small>{{ 'bingoCards.design.watermarkHelp' | translate }}</small>
+            </div>
+            <div class="bc__row">
+              <label class="bc__btn bc__btn--ghost bc__file">
+                {{ 'bingoCards.design.chooseImage' | translate }}
+                <input
+                  #watermarkFile
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  (change)="upload('watermarkImage', watermarkFile)"
+                />
+              </label>
+              @if (design().watermarkImage) {
+                <span
+                  class="upload__thumb"
+                  [style.background-image]="'url(' + design().watermarkImage + ')'"
+                ></span>
+                <button
+                  type="button"
+                  class="bc__btn bc__btn--ghost"
+                  (click)="clearImage('watermarkImage')"
+                >
+                  {{ 'bingoCards.design.remove' | translate }}
+                </button>
+              }
+            </div>
+            @if (design().watermarkImage) {
+              <label class="bc__field">
+                <span>{{ 'bingoCards.design.opacity' | translate }}</span>
+                <input
+                  type="range"
+                  min="0.05"
+                  max="0.4"
+                  step="0.01"
+                  [value]="design().watermarkOpacity"
+                  (input)="setOpacity($any($event.target).value)"
+                />
+              </label>
+            }
+          </div>
+          @if (imageError()) {
+            <p class="bc__note bc__note--error" role="alert">{{ imageError() }}</p>
+          }
+        }
+
+        @case ('paper') {
+          <h2 class="bc__h">{{ 'bingoCards.paper.heading' | translate }}</h2>
+          <label class="bc__field">
+            <span>{{ 'bingoCards.paper.size' | translate }}</span>
+            <select [value]="paperId()" (change)="setPaper($any($event.target).value)">
+              @for (paper of papers; track paper.id) {
+                <option [value]="paper.id" [selected]="paperId() === paper.id">
+                  {{ paper.label }} ({{ paper.width }} x {{ paper.height }} mm)
+                </option>
+              }
+            </select>
+          </label>
+          <fieldset class="bc__field bc__radios">
+            <legend>{{ 'bingoCards.paper.orientation' | translate }}</legend>
+            @for (value of ['portrait', 'landscape']; track value) {
+              <label>
+                <input
+                  type="radio"
+                  name="orientation"
+                  [value]="value"
+                  [checked]="orientation() === value"
+                  (change)="setOrientation($any(value))"
+                />
+                {{ 'bingoCards.paper.' + value | translate }}
+              </label>
+            }
+          </fieldset>
+          <label class="bc__field">
+            <span>{{ 'bingoCards.paper.perPage' | translate }}</span>
+            <input
+              type="number"
+              inputmode="numeric"
+              min="1"
+              [max]="maxPerPage"
+              step="1"
+              [value]="perPage()"
+              (change)="
+                setNumber('perPage', $any($event.target).value, 1, maxPerPage);
+                $any($event.target).value = perPage()
+              "
+            />
+          </label>
+          <div class="bc__row">
+            <label class="bc__field bc__field--grow">
+              <span>{{ 'bingoCards.paper.margin' | translate }}</span>
+              <input
+                type="number"
+                inputmode="decimal"
+                min="3"
+                max="30"
+                step="1"
+                [value]="margin()"
+                (change)="
+                  setNumber('margin', $any($event.target).value, 3, 30);
+                  $any($event.target).value = margin()
+                "
+              />
+            </label>
+            <label class="bc__field bc__field--grow">
+              <span>{{ 'bingoCards.paper.gutter' | translate }}</span>
+              <input
+                type="number"
+                inputmode="decimal"
+                min="2"
+                max="20"
+                step="1"
+                [value]="gutter()"
+                (change)="
+                  setNumber('gutter', $any($event.target).value, 2, 20);
+                  $any($event.target).value = gutter()
+                "
+              />
+            </label>
+          </div>
+          <label class="bc__check">
+            <input
+              type="checkbox"
+              [checked]="cutGuides()"
+              (change)="cutGuides.set($any($event.target).checked)"
+            />
+            {{ 'bingoCards.paper.cutGuides' | translate }}
+          </label>
+          <p class="bc__help">{{ 'bingoCards.paper.cutHelp' | translate }}</p>
+
+          <div class="summary" role="status">
+            <p>
+              {{
+                'bingoCards.paper.layout'
+                  | translate
+                  | bingoFill
+                    : plan().columns
+                    : plan().rows
+                    : plan().cardWidth.toFixed(0)
+                    : plan().cardHeight.toFixed(0)
+              }}
+            </p>
+            <p>{{ 'bingoCards.paper.pages' | translate | bingoFill: totalPages() : count() }}</p>
+            @if (plan().unusedSlots > 0) {
+              <p>{{ 'bingoCards.paper.unused' | translate | bingoFill: plan().unusedSlots }}</p>
+            }
+            @if (plan().margin > margin()) {
+              <p>
+                {{
+                  'bingoCards.paper.marginRaised' | translate | bingoFill: plan().margin.toFixed(1)
+                }}
+              </p>
+            }
+            @if (design().qrEnabled && qrSize() < minQrMm) {
+              <p class="bc__note bc__note--warn">
+                {{ 'bingoCards.qr.small' | translate | bingoFill: qrSize().toFixed(1) }}
+              </p>
+            }
+            @if (!plan().readable) {
+              <p class="bc__note bc__note--warn">
+                {{ 'bingoCards.paper.small' | translate | bingoFill: plan().cell.toFixed(1) }}
+              </p>
+            }
+          </div>
+        }
+
+        @case ('print') {
+          <h2 class="bc__h">{{ 'bingoCards.print.heading' | translate }}</h2>
+          <p class="bc__help">{{ 'bingoCards.print.help' | translate }}</p>
+          <button
+            type="button"
+            class="bc__btn bc__btn--primary"
+            [disabled]="working() !== 'idle' || !columnsOk()"
+            (click)="generate()"
+          >
+            @if (working() === 'generating') {
+              {{ 'bingoCards.print.generating' | translate }}
+            } @else if (generated()) {
+              {{ 'bingoCards.print.regenerate' | translate }}
+            } @else {
+              {{ 'bingoCards.print.generate' | translate | bingoFill: count() }}
+            }
+          </button>
+          @if (stale()) {
+            <p class="bc__note bc__note--warn" role="status">
+              {{ 'bingoCards.print.stale' | translate }}
+            </p>
+          }
+          @if (ready()) {
+            <p class="bc__help">
+              {{ 'bingoCards.print.firstSerial' | translate }}
+              <code>{{ firstSerial() }}</code>
+            </p>
+            <p class="bc__help">
+              {{ 'bingoCards.print.verifyAt' | translate }}
+              <code>{{ verifyUrl(firstSerial()) }}</code>
+            </p>
+          }
+
+          <div class="bc__row">
+            <button
+              type="button"
+              class="bc__btn bc__btn--primary"
+              [disabled]="!ready() || working() !== 'idle'"
+              (click)="print()"
+            >
+              {{ 'bingoCards.print.print' | translate }}
+            </button>
+            <button
+              type="button"
+              class="bc__btn bc__btn--ghost"
+              [disabled]="!ready() || working() !== 'idle'"
+              (click)="exportPdf()"
+            >
+              {{ 'bingoCards.print.pdf' | translate }}
+            </button>
+          </div>
+          <label class="bc__field">
+            <span>{{ 'bingoCards.print.quality' | translate }}</span>
+            <select [value]="dpi()" (change)="setDpi($any($event.target).value)">
+              @for (value of dpis; track value) {
+                <option [value]="value" [selected]="dpi() === value">
+                  {{ 'bingoCards.print.dpi' | translate | bingoFill: value }}
+                </option>
+              }
+            </select>
+          </label>
+          @if (progress()) {
+            <p class="bc__note" role="status">{{ progress() }}</p>
+          }
+          <p class="bc__help">{{ 'bingoCards.print.printHelp' | translate }}</p>
+        }
+      }
+
+      @if (message(); as note) {
+        <p
+          class="bc__note"
+          [class.bc__note--error]="note.kind === 'error'"
+          [attr.role]="note.kind === 'error' ? 'alert' : 'status'"
+        >
+          {{ note.text }}
+        </p>
+      }
+
+      <div class="bc__nav">
+        <button
+          type="button"
+          class="bc__btn bc__btn--ghost"
+          [disabled]="stepIndex() === 0"
+          (click)="move(-1)"
+        >
+          {{ 'bingoCards.previous' | translate }}
+        </button>
+        <button
+          type="button"
+          class="bc__btn bc__btn--primary"
+          [disabled]="stepIndex() === steps.length - 1"
+          (click)="move(1)"
+        >
+          {{ 'bingoCards.next' | translate }}
+        </button>
+      </div>
+    </section>
+
+    <aside
+      class="bc__preview no-print"
+      #previewBox
+      [attr.aria-label]="'bingoCards.preview.heading' | translate"
+    >
+      <h2 class="bc__h">{{ 'bingoCards.preview.heading' | translate }}</h2>
+      @if (step() === 'cards' || step() === 'design') {
+        <app-bingo-scaled
+          [widthMm]="sampleSize.width"
+          [heightMm]="sampleSize.height"
+          [scale]="cardScale()"
+        >
+          <app-bingo-card
+            class="bc__shadow"
+            [design]="design()"
+            [width]="sampleSize.width"
+            [height]="sampleSize.height"
+            [cells]="sampleCards()[0].cells"
+            [serial]="sampleCards()[0].serial"
+            [letters]="letters()"
+            [wordOf]="wordOf()"
+          />
+        </app-bingo-scaled>
+        <p class="bc__help">{{ 'bingoCards.preview.sampleNote' | translate }}</p>
+      } @else {
+        @for (cards of previewPages(); track $index; let i = $index) {
+          <app-bingo-scaled
+            class="bc__page"
+            [widthMm]="plan().pageWidth"
+            [heightMm]="plan().pageHeight"
+            [scale]="pageScale()"
+          >
+            <app-bingo-card-sheet
+              [plan]="plan()"
+              [design]="design()"
+              [cards]="cards"
+              [letters]="letters()"
+              [wordOf]="wordOf()"
+            />
+          </app-bingo-scaled>
+          <p class="bc__help">
+            {{ 'bingoCards.preview.page' | translate | bingoFill: i + 1 : pages().length }}
+          </p>
+        }
+        @if (pages().length > previewLimit) {
+          <p class="bc__help">
+            {{ 'bingoCards.preview.limit' | translate | bingoFill: previewLimit : pages().length }}
+          </p>
+        }
+        @if (!ready()) {
+          <p class="bc__help">{{ 'bingoCards.preview.sampleNote' | translate }}</p>
+        }
+      }
+    </aside>
+  </div>
+
+  @if (ready()) {
+    <!-- Full-size sheets: the browser prints these and the PDF is drawn from them. -->
+    <div class="bc__print" #printHost aria-hidden="true">
+      @for (cards of pages(); track $index) {
+        <app-bingo-card-sheet
+          [plan]="plan()"
+          [design]="design()"
+          [cards]="cards"
+          [letters]="letters()"
+          [wordOf]="wordOf()"
+        />
+      }
+    </div>
+  }
+</div>

@@ -129,3 +129,8 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Wedding Bingo page
+
+The operator page at `/bingo` is documented in [docs/bingo-page.md](docs/bingo-page.md).
+The card printing wizard at `/bingo/create` and the serial check at `/bingo/verify` are documented in [docs/bingo-cards.md](docs/bingo-cards.md).

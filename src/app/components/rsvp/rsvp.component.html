@@ -7,7 +7,9 @@
           {{ 'rsvp.deadline.prefix' | translate }}
           <strong>{{ deadlineDisplay() }}.</strong>
         </p>
-        <p class="rsvp__note-body">{{ 'rsvp.note' | translate }}</p>
+        @if (isInternational()) {
+          <p class="rsvp__note-body">{{ 'rsvp.note' | translate }}</p>
+        }
       </div>
     }
 

@@ -12,6 +12,10 @@ export const APP_CONFIG = {
   assets: {
     heroBackdropWebm: 'hero/EleazMead_hero.webm',
     heroBackdropMp4: 'hero/hero-backdrop.mp4',
+    // Shown from 12:00 AM SGT the day after the wedding. To change: upload the new files under
+    // public/hero/ and update these two paths (MP4 fallback per public/hero/README.md).
+    heroPostWeddingWebm: 'hero/EleazMead_hero.webm',
+    heroPostWeddingMp4: 'hero/hero-backdrop.mp4',
     attireGuideImage: 'attire/wedding-attire-guide.jpg',
     venuePhotos: {
       church: 'venues/st-josephs-church.jpg',
@@ -39,7 +43,7 @@ export const APP_CONFIG = {
       },
       {
         id: 'comfort',
-        hotels: ['lyfFunan', 'carlton'] as const,
+        hotels: ['carlton'] as const,
       },
     ] as const,
   },
@@ -130,6 +134,25 @@ export const APP_CONFIG = {
     start: '20270116T130000',
     end: '20270116T220000',
     location: "St. Joseph's Church, 143 Victoria Street, Singapore 188020",
+  },
+  weddingDay: {
+    // Wedding day in SGT (YYYY-MM-DD). The day-of experience runs 00:00 to 23:59 SGT on this date.
+    date: '2027-01-16',
+    // Test the day-of UI by adding ?now=YYYY-MM-DDTHH:mm (SGT) to any URL,
+    // e.g. ?now=2027-01-16T14:30. Also accepts ?now=HH:mm (assumes the wedding date).
+    previewParam: 'now',
+    // Machine-readable start times (SGT) for each weddingTimeline event, in order.
+    // Events with no printed time on the site (break, dinnerBegins, sde) use planning estimates.
+    events: [
+      { id: 'partyAssembles', start: '13:40', venue: 'ceremony' },
+      { id: 'ceremonyBegins', start: '14:00', venue: 'ceremony' },
+      { id: 'massConcludes', start: '15:15', venue: 'ceremony' },
+      { id: 'break', start: '15:45', venue: null },
+      { id: 'guestArrival', start: '18:00', venue: 'reception' },
+      { id: 'dinnerBegins', start: '18:45', venue: 'reception' },
+      { id: 'sde', start: '21:00', venue: 'reception' },
+      { id: 'receptionConcludes', start: '22:00', venue: 'reception' },
+    ],
   },
   i18n: {
     defaultLocale: 'en',

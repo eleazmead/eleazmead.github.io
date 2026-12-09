@@ -1,5 +1,8 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import * as XLSX from 'xlsx';
+import { RouterLink } from '@angular/router';
+import { AdminAuthService } from '../../shared/admin-auth.service';
+import { AdminLoginComponent } from '../../shared/admin-login/admin-login.component';
 import { SheetsService } from '../../shared/sheets.service';
 import { GuestRow, MealChoice, RsvpEntry } from '../../shared/models/guest.model';
 import { TranslatePipe } from '../../shared/translate.pipe';
@@ -24,20 +27,16 @@ interface SortEntry { key: SortKey; dir: 'asc' | 'desc' }
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RouterLink, AdminLoginComponent],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.scss',
 })
 export class AdminComponent implements OnInit {
-  private static readonly SESSION_KEY = 'eleazmead_admin';
-  private static readonly SESSION_TTL_MS = 8 * 60 * 60 * 1000;
   private readonly sheets = inject(SheetsService);
+  private readonly auth = inject(AdminAuthService);
   private readonly ts = inject(TranslationService);
 
-  readonly authenticated = signal(false);
-  readonly passwordInput = signal('');
-  readonly loginError = signal('');
-  readonly loggingIn = signal(false);
+  readonly authenticated = this.auth.authenticated;
   readonly loading = signal(false);
   readonly fetchError = signal('');
   readonly guestRows = signal<GuestRow[]>([]);
@@ -45,7 +44,6 @@ export class AdminComponent implements OnInit {
   readonly copiedInvitationHash = signal('');
   readonly sortColumns = signal<SortEntry[]>([]);
   readonly clearingCache = signal(false);
-  private passwordHash = '';
 
   readonly adminRows = computed((): AdminRow[] => {
     const rows: AdminRow[] = [];
@@ -101,20 +99,7 @@ export class AdminComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    try {
-      const raw = sessionStorage.getItem(AdminComponent.SESSION_KEY);
-      if (raw) {
-        const { expiresAt } = JSON.parse(raw) as { expiresAt: number };
-        if (expiresAt > Date.now()) {
-          this.authenticated.set(true);
-          this.fetchGuests();
-          return;
-        }
-        sessionStorage.removeItem(AdminComponent.SESSION_KEY);
-      }
-    } catch {
-      sessionStorage.removeItem(AdminComponent.SESSION_KEY);
-    }
+    if (this.auth.authenticated()) this.fetchGuests();
   }
 
   toggleSort(key: SortKey): void {
@@ -140,55 +125,20 @@ export class AdminComponent implements OnInit {
     return idx === -1 ? 0 : idx + 1;
   }
 
-  onPasswordChange(value: string): void {
-    this.passwordInput.set(value);
-    this.loginError.set('');
-  }
-
-  async login(): Promise<void> {
-    if (this.loggingIn()) return;
-    this.loggingIn.set(true);
-    this.loginError.set('');
-    const hash = await this.sha256(this.passwordInput());
-    this.sheets.verifyAdminPassword(hash).subscribe({
-      next: ({ authorized }) => {
-        this.loggingIn.set(false);
-        if (authorized) {
-          this.passwordHash = hash;
-          sessionStorage.setItem(
-            AdminComponent.SESSION_KEY,
-            JSON.stringify({ expiresAt: Date.now() + AdminComponent.SESSION_TTL_MS }),
-          );
-          this.authenticated.set(true);
-          this.fetchGuests();
-        } else {
-          this.loginError.set(this.ts.t('admin.loginError'));
-        }
-      },
-      error: () => {
-        this.loggingIn.set(false);
-        this.loginError.set(this.ts.t('admin.loginNetworkError'));
-      },
-    });
-  }
-
   logout(): void {
-    sessionStorage.removeItem(AdminComponent.SESSION_KEY);
-    this.authenticated.set(false);
+    this.auth.logout();
     this.guestRows.set([]);
     this.lastRefreshed.set(null);
     this.fetchError.set('');
-    this.passwordInput.set('');
-    this.loginError.set('');
     this.sortColumns.set([]);
     this.copiedInvitationHash.set('');
-    this.passwordHash = '';
   }
 
   clearCache(): void {
-    if (this.clearingCache() || !this.passwordHash) return;
+    const passwordHash = this.auth.passwordHash;
+    if (this.clearingCache() || !passwordHash) return;
     this.clearingCache.set(true);
-    this.sheets.clearGasCache(this.passwordHash).subscribe({
+    this.sheets.clearGasCache(passwordHash).subscribe({
       next: () => {
         this.clearingCache.set(false);
         this.fetchGuests();
@@ -197,13 +147,6 @@ export class AdminComponent implements OnInit {
         this.clearingCache.set(false);
       },
     });
-  }
-
-  private async sha256(message: string): Promise<string> {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(message));
-    return Array.from(new Uint8Array(buf))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('');
   }
 
   fetchGuests(): void {

@@ -5,6 +5,7 @@ import { TranslatePipe } from '../../shared/translate.pipe';
 import { TranslationService } from '../../shared/translation.service';
 import { FadeUpDirective } from '../../shared/fade-up.directive';
 import { GuestSearchService } from '../../shared/guest-search.service';
+import { isInternationalGuest } from '../../shared/international-guest';
 import { RsvpDeadlineService } from '../../shared/rsvp-deadline.service';
 import { SheetsService } from '../../shared/sheets.service';
 import { APP_CONFIG } from '../../config/app.config';
@@ -43,6 +44,7 @@ export class RsvpComponent implements OnInit {
   readonly rsvpHashInput = signal('');
   readonly hasInvitationHash = computed(() => this.rsvpHashInput().trim().length > 0);
   readonly matchedRow = signal<GuestRow | null>(null);
+  readonly isInternational = computed(() => isInternationalGuest(this.matchedRow()));
   readonly initiatorName = signal('');
   readonly relatedNames = signal<string[]>([]);
   readonly selections = signal<Map<string, Selection>>(new Map());

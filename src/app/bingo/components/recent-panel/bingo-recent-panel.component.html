@@ -1,0 +1,38 @@
+<section class="panel" aria-labelledby="bingo-recent-title">
+  <header>
+    <h2 id="bingo-recent-title">{{ 'bingo.recent.title' | translate }}</h2>
+    <select
+      [attr.aria-label]="'bingo.recent.size' | translate"
+      [title]="'bingo.recent.size' | translate"
+      (change)="setCount($any($event.target).value)"
+    >
+      @for (count of counts; track count) {
+        <option [value]="count" [selected]="count === state.settings().recentCount">
+          {{ count === 75 ? ('bingo.recent.all' | translate) : count }}
+        </option>
+      }
+    </select>
+  </header>
+
+  @if (rows().length === 0) {
+    <p class="empty">{{ 'bingo.recent.empty' | translate }}</p>
+  } @else {
+    <ol tabindex="0" [attr.aria-label]="'bingo.recent.title' | translate">
+      @for (row of rows(); track row.number) {
+        <li>
+          <button
+            type="button"
+            [class.latest]="row.latest"
+            [title]="row.exact"
+            (click)="show(row.number)"
+          >
+            <span class="seq">#{{ row.seq }}</span>
+            <span class="badge">{{ row.letter }} {{ row.number }}</span>
+            <span class="word">{{ row.word }}</span>
+            <time [attr.datetime]="row.drawnAt">{{ row.ago }}</time>
+          </button>
+        </li>
+      }
+    </ol>
+  }
+</section>

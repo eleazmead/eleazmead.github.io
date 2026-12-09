@@ -249,7 +249,8 @@
       "break": {
         "time": "",
         "title": "重要提醒",
-        "description": "儀式與婚宴之間會有兩個半小時的自由時間。您可以稍作休息、探索附近景點，或回到住宿地點梳洗整理，再出席晚間慶祝。"
+        "description": "儀式與婚宴之間會有 2 小時 30 分鐘的自由時間。您可以稍作休息、探索附近景點，或回到住宿地點梳洗整理，再出席晚間慶祝。",
+        "descriptionLocal": "儀式與婚宴之間會有 2 小時 30 分鐘的自由時間。您可以隨意安排這段時間，再出席我們的晚間慶祝。"
       },
       "guestArrival": {
         "time": "6:00 PM",
@@ -319,7 +320,6 @@
       "comfort": {
         "heading": "更舒適便利的住宿選擇",
         "hotels": {
-          "lyfFunan": "lyf Funan Singapore",
           "carlton": "Carlton Hotel Singapore"
         }
       }
@@ -372,7 +372,6 @@
         "accountNameLabel": "帳戶名稱",
         "accountNumberLabel": "帳戶號碼",
         "mobileNumberLabel": "手機號碼",
-        "or": "或",
         "bankTransfer": "銀行轉帳：詳情可依需求提供。",
         "philippinesQrAlt": "婚禮禮物詳情的 BDO QR code",
         "singaporeQrAlt": "婚禮禮物詳情的 PayNow QR code",
@@ -380,7 +379,7 @@
       },
       "AccomRecommendations": {
         "question": "你們建議我們住在哪裡？",
-        "answer": "我們建議住宿可選在 Bencoolen、Bugis 或 City Hall 一帶，因為這些地區位於 St. Joseph’s Church 與我們位於 The Fullerton Hotel 的婚宴場地之間，位置方便。較注重預算的選擇包括 Hotel Mi Bencoolen、V Hotel Bencoolen 及 ibis Singapore on Bencoolen；若希望更舒適便利，也可考慮 lyf Funan Singapore 與 Carlton Hotel Singapore。這些酒店都位於市中心且交通便利，前往公共交通、餐飲與其他設施都很方便。住宿將不由新人安排，因此我們誠摯建議賓客比較房價並及早預訂，因價格與空房情況可能有所變動。"
+        "answer": "我們建議住宿可選在 Bencoolen、Bugis 或 City Hall 一帶，因為這些地區位於 St. Joseph’s Church 與我們位於 The Fullerton Hotel 的婚宴場地之間，位置方便。較注重預算的選擇包括 Hotel Mi Bencoolen、V Hotel Bencoolen 及 ibis Singapore on Bencoolen；若希望更舒適便利，也可考慮 Carlton Hotel Singapore。這些酒店都位於市中心且交通便利，前往公共交通、餐飲與其他設施都很方便。住宿將不由新人安排，因此我們誠摯建議賓客比較房價並及早預訂，因價格與空房情況可能有所變動。"
       }
     }
   },
@@ -431,6 +430,7 @@
     "loginTitle": "管理員存取",
     "passwordPlaceholder": "輸入密碼",
     "signIn": "登入",
+    "bingoCards": "宾果卡",
     "loginError": "密碼不正確。",
     "loginNetworkError": "无法连接到服务器，请重试。",
     "logout": "登出",
@@ -476,5 +476,425 @@
     "noValue": "-",
     "exportSheetName": "RSVP",
     "exportFilenamePrefix": "EleazMeadRSVP"
+  },
+  "weddingDay": {
+    "todayDate": "今天，{0}",
+    "ceremonyToday": "婚禮彌撒儀式 今天下午2:00",
+    "receptionToday": "婚宴晚餐 今天晚上6:00",
+    "happeningNow": "正在進行",
+    "upNext": "接下來",
+    "next": "下一項：",
+    "where": "地點：",
+    "seeTimeline": "查看婚禮時間表",
+    "afterMessage": "我們結婚了！感謝你們給予我們的愛與關懷。我們會將這份心意珍藏在心中，攜手展開人生的新旅程。",
+    "afterDate": "2027年1月16日",
+    "afterMessageAttended": "{0}，我們結婚了！感謝你親自到場，與我們一同慶祝。有你的陪伴，讓這一天更加難忘，我們會將它珍藏在心中，攜手展開人生的新旅程。",
+    "afterMessageAbsent": "{0}，我們結婚了！感謝你即使身在遠方，仍然支持我們、惦記著我們。你的祝福我們都感受到了，我們會將這份心意珍藏在心中，攜手展開人生的新旅程。"
+  },
+  "bingoCards": {
+    "pageTitle": "宾果卡打印",
+    "loginTitle": "宾果卡",
+    "title": "宾果卡打印",
+    "subtitle": "设计、编号并打印宾果卡，每张都有可核验的独立序列号。",
+    "backToAdmin": "返回管理页",
+    "previous": "上一步",
+    "next": "下一步",
+    "colorInvalid": "请输入 #RRGGBB 格式的颜色（例如 #b8957e）。",
+    "steps": {
+      "cards": "卡片",
+      "design": "设计",
+      "paper": "纸张",
+      "print": "打印"
+    },
+    "cards": {
+      "heading": "卡片数量",
+      "count": "不重复的卡片数量",
+      "countHelp": "1 到 {0} 张。每张卡片的号码和序列号都不同。"
+    },
+    "free": {
+      "heading": "免费格",
+      "help": "把免费格拖到任意方格，或直接点击方格。它不含号码。",
+      "text": "免费格文字",
+      "reset": "居中",
+      "cell": "第 {0} 行，第 {1} 列"
+    },
+    "design": {
+      "template": "设计",
+      "colors": "颜色",
+      "text": "文字",
+      "headerText": "页眉文字",
+      "footerText": "页脚文字",
+      "cellContent": "每个方格显示",
+      "images": "图片",
+      "monogram": "字母组合或标志",
+      "monogramHelp": "可选。JPG、PNG 或 WebP，最大 8 MB。透明 PNG 效果最佳。",
+      "chooseImage": "选择图片",
+      "remove": "移除",
+      "corner": "角落",
+      "watermark": "背景图片",
+      "watermarkHelp": "可选。淡淡地显示在号码后面。",
+      "opacity": "浓淡"
+    },
+    "qr": {
+      "infoLabel": "二维码的用途",
+      "info": "用手机相机扫描后会打开一个页面，确认这张卡片由本系统发放，并显示卡上的号码。有人喊宾果时，无需输入序列号即可核对。",
+      "enable": "在每张卡片上添加二维码",
+      "heading": "二维码",
+      "styles": {
+        "classic": "经典",
+        "pearls": "珍珠",
+        "flow": "流线",
+        "ribbon": "丝带",
+        "diamond": "菱形",
+        "hearts": "爱心"
+      },
+      "colors": {
+        "code": "码点",
+        "eyes": "定位角",
+        "back": "背景"
+      },
+      "matchCard": "匹配卡片颜色",
+      "lowContrast": "这些颜色可能无法扫描。请在浅色背景上使用深色码点。",
+      "small": "二维码打印宽度仅 {0} 毫米，可能无法扫描。请减少每张纸上的卡片数量。"
+    },
+    "templates": {
+      "lace": "经典蕾丝",
+      "editorial": "杂志风",
+      "blush": "淡粉晕染",
+      "frame": "字母框",
+      "noir": "黑金"
+    },
+    "presets": {
+      "site": "婚礼",
+      "blush": "淡粉",
+      "mono": "黑白",
+      "noir": "黑金"
+    },
+    "colors": {
+      "ink": "文字和线条",
+      "paper": "卡片背景",
+      "accent": "点缀色"
+    },
+    "cellContents": {
+      "both": "号码和词语",
+      "number": "仅号码",
+      "word": "仅词语"
+    },
+    "corners": {
+      "top-left": "左上",
+      "top-right": "右上",
+      "bottom-left": "左下",
+      "bottom-right": "右下"
+    },
+    "imageErrors": {
+      "type": "请使用 JPG、PNG 或 WebP 图片。",
+      "size": "该图片超过 8 MB。",
+      "unreadable": "无法读取该图片。"
+    },
+    "paper": {
+      "heading": "纸张和排版",
+      "size": "纸张大小",
+      "orientation": "方向",
+      "portrait": "纵向",
+      "landscape": "横向",
+      "perPage": "每张纸的卡片数",
+      "margin": "页边距（毫米）",
+      "gutter": "卡片间距（毫米）",
+      "cutGuides": "打印裁切线",
+      "cutHelp": "裁切线穿过卡片之间间距的中间，以及最外侧卡片的外面一点，所以裁切不会碰到卡片边框。",
+      "layout": "每张纸 {0} x {1} 张卡片，每张约 {2} x {3} 毫米。",
+      "pages": "{1} 张卡片共需 {0} 张纸。",
+      "unused": "每张满页纸上有 {0} 个空位。",
+      "marginRaised": "页边距已增至 {0} 毫米，以便放下裁切线。",
+      "small": "号码方格只有 {0} 毫米，不易阅读。请减少每张纸的卡片数或使用更大的纸。"
+    },
+    "print": {
+      "heading": "生成并打印",
+      "help": "序列号在生成时签发。之后更改设计或纸张，卡片保持不变。",
+      "generate": "生成 {0} 张卡片",
+      "regenerate": "生成新卡片",
+      "generating": "生成中",
+      "generated": "已生成 {0} 张卡片，共 {1} 张纸（批次 {2}）。",
+      "stale": "卡片数量或免费格已更改。请重新生成后再打印。",
+      "firstSerial": "第一个序列号：",
+      "verifyAt": "任何人都可以在此核验卡片：",
+      "print": "打印",
+      "pdf": "保存为 PDF",
+      "quality": "PDF 质量",
+      "dpi": "{0} dpi",
+      "exporting": "正在准备第 {0} 页，共 {1} 页",
+      "printHelp": "在打印对话框中选择相同的纸张大小，边距设为“无”，缩放设为 100%。"
+    },
+    "preview": {
+      "heading": "预览",
+      "sampleNote": "示例号码和序列号。生成时才会签发真实的。",
+      "page": "第 {0} 张，共 {1} 张",
+      "limit": "仅显示前 {0} 张，共 {1} 张。打印和 PDF 会包含全部。"
+    },
+    "errors": {
+      "no-token": "密码已通过验证，但 Apps Script 是不发放会话令牌的旧版本。请将 scripts/google-apps-script.js 重新部署为新版本，然后再次登录。",
+      "signOut": "退出登录",
+      "config": "宾果列无法生成卡片。请检查宾果配置文件。",
+      "unauthorized": "管理员登录已结束。请重新登录。",
+      "bad-request": "请求被拒绝。请检查卡片数量。",
+      "unavailable": "无法连接序列号服务。请检查网络，并确认已部署最新的 Apps Script。",
+      "invalid-response": "序列号服务返回了意外的内容。没有打印任何内容。",
+      "export": "无法生成 PDF。请降低质量或减少卡片数量。"
+    },
+    "verify": {
+      "pageTitle": "核验宾果卡",
+      "title": "核验宾果卡",
+      "subtitle": "输入印在卡片底部的序列号。",
+      "serialLabel": "序列号",
+      "check": "核验",
+      "checking": "核验中",
+      "serial": "序列号",
+      "batch": "批次",
+      "cardNumber": "卡片编号",
+      "compare": "这是该序列号对应的卡片，其号码应与印刷的卡片一致。",
+      "valid": {
+        "title": "有效的卡片",
+        "body": "该序列号由本系统签发。"
+      },
+      "invalid": {
+        "title": "无效",
+        "body": "该序列号不是由本系统签发的。卡片可能是复制品或已被改动。"
+      },
+      "malformed": {
+        "title": "不是序列号",
+        "body": "序列号形如 EM-XXXX-XXXXX-XXXX-XXXX。请检查是否输错。"
+      },
+      "unavailable": {
+        "title": "无法核验",
+        "body": "无法连接核验服务。请稍后再试。"
+      },
+      "layoutNote": "下方的版式和样式只是简单的示意模板，可能与您手上印刷的卡片不同。卡片本身的号码和词语在各格中的位置、免费格以及序列号都是相同的。",
+      "sample": {
+        "title": "示例卡片",
+        "body": "这是一张虚构的卡片，用于试用此页面和游戏。其序列号并非由本系统签发。"
+      }
+    },
+    "header": {
+      "font": "标题字体",
+      "weight": "标题粗细",
+      "size": "标题大小",
+      "templateDefault": "模板默认",
+      "prints": "在所选纸张上打印约 {0} 磅。",
+      "limited": "这是单行能容纳的最大字号。",
+      "weights": {
+        "w300": "细体",
+        "w400": "常规",
+        "w500": "中等",
+        "w600": "半粗",
+        "w700": "粗体",
+        "w800": "特粗"
+      }
+    },
+    "play": {
+      "button": "开始游戏",
+      "title": "玩宾果",
+      "close": "关闭",
+      "stamps": "印章",
+      "shape": "印章",
+      "ink": "墨色",
+      "hint": "点按数字即可盖章。只有最新的一枚印章可以撤回，可点“撤销”或再次点按它。",
+      "undo": "撤销",
+      "reset": "重置",
+      "resetTitle": "清除所有印章？",
+      "resetBody": "卡片和号码保持不变，只会清除印章，且无法恢复。",
+      "slide": "滑动以重置",
+      "slideLabel": "滑到最右侧以重置印章",
+      "cancel": "保留印章",
+      "icons": {
+        "heart": "爱心",
+        "flower": "花朵",
+        "star": "星星",
+        "sparkle": "闪光",
+        "dot": "圆点",
+        "diamond": "菱形",
+        "check": "对勾",
+        "cross": "叉号"
+      },
+      "colors": {
+        "red": "玫瑰红",
+        "blush": "腮红粉",
+        "gold": "金色",
+        "taupe": "灰褐色",
+        "ink": "墨黑"
+      },
+      "continue": "继续游戏",
+      "resetDone": "印章已清除",
+      "showStamps": "显示印章",
+      "hideStamps": "隐藏印章"
+    },
+    "testCard": "测试卡片"
+  },
+  "bingo": {
+    "pageTitle": "婚礼宾果",
+    "boardLabel": "宾果板",
+    "draw": "抽号",
+    "drawing": "抽号中",
+    "autoStart": "开始自动抽号",
+    "autoPause": "暂停自动抽号",
+    "resume": "继续",
+    "delay": "自动抽号间隔",
+    "seconds": "{0} 秒",
+    "secondsUnit": "秒",
+    "continue": "继续",
+    "revealManual": "手动",
+    "revealManualHint": "保持显示，直到按下空格键。仅适用于手动抽号：自动抽号为 2 秒。",
+    "reveal": {
+      "continueHint": "按空格键继续",
+      "replayHint": "按空格键关闭"
+    },
+    "tips": {
+      "draw": "抽出下一个号码，放大显示，然后在号码板上标记。选择“手动”时，再按一次关闭号码卡，再按一次抽下一个。",
+      "auto": "自动连续抽号。手动抽号、撤销或打开设置时会暂停。",
+      "delay": "号码落到号码板后，自动抽号等待多少秒再抽下一个。可设 3 到 60 秒。",
+      "reveal": "每个抽出的号码放大显示多久后飞到号码板上：1 到 8 秒，或选择“手动”，等待按下空格键。手动仅适用于手动抽号；自动抽号为 2 秒。",
+      "layouts": {
+        "tote": "B I N G O 五列，所有词语都可见。最通用的视图。",
+        "rows": "五个横排，每个字母一排，所有词语都可见。",
+        "mystery": "按顺序排列的号码墙。抽到号码时方块翻转，才会显示词语。",
+        "story": "蜿蜒的路线，每个字母是一个主题篇章。抽到后显示词语。",
+        "balls": "成排的宾果球，每个字母一排。抽到后显示词语。"
+      },
+      "pattern": "选择宾客需要完成的图形。仅作视觉参考，本页面不核对中奖卡片。",
+      "undo": "从号码板上移除最后抽出的号码。几秒内可以恢复。",
+      "reset": "清除所有已抽号码，开始新游戏。需要输入确认词。",
+      "sound": "每次揭晓号码时播放简短提示音。",
+      "display": "无操作几秒后隐藏此工具栏。移动指针或按任意键即可重新显示。",
+      "fullscreen": "占满整个屏幕，适合投影。按 Esc 退出。",
+      "settings": "最近记录数量、提示音、备份与恢复、词语和已保存的数据。",
+      "help": "显示键盘快捷键。",
+      "statusTitle": "进度保存",
+      "status": "游戏进行时会保存在此浏览器中，刷新页面不会丢失。"
+    },
+    "nextIn": "{0} 秒后下一次抽号",
+    "revealTime": "展示时间",
+    "layout": "版面样式",
+    "pattern": "目标图案",
+    "undo": "撤销上次抽号",
+    "reset": "重置游戏",
+    "soundOn": "打开声音",
+    "soundOff": "关闭声音",
+    "fullscreenEnter": "进入全屏",
+    "fullscreenExit": "退出全屏",
+    "displayOn": "自动隐藏控制栏",
+    "displayOff": "保持显示控制栏",
+    "settings": "设置",
+    "help": "键盘快捷键",
+    "saved": "已保存",
+    "saving": "保存中",
+    "notSaved": "未保存",
+    "counter": "已抽 {0} / {1}",
+    "complete": "{0} 个号码已全部抽出",
+    "state": {
+      "drawn": "已抽出",
+      "undrawn": "未抽出",
+      "latest": "最新抽出"
+    },
+    "recent": {
+      "title": "最近抽出",
+      "empty": "尚未抽出号码",
+      "size": "显示条数",
+      "all": "全部",
+      "close": "关闭",
+      "justNow": "刚刚"
+    },
+    "patternCaption": "最先完成此图案者高喊 BINGO",
+    "free": "F",
+    "patterns": {
+      "heart": "爱心",
+      "line": "任意一线",
+      "corners": "四角",
+      "x": "X 形",
+      "plus": "十字",
+      "frame": "外框",
+      "stamp": "邮票",
+      "diamond": "小菱形",
+      "t": "T 字",
+      "blackout": "全卡"
+    },
+    "layouts": {
+      "tote": "计分板",
+      "rows": "横条",
+      "mystery": "神秘墙",
+      "story": "故事之路",
+      "balls": "球架"
+    },
+    "toast": {
+      "undone": "已撤销 {0}",
+      "redo": "恢复",
+      "external": "已由另一个标签页更新"
+    },
+    "lock": {
+      "message": "另一个标签页正在控制本局游戏",
+      "takeControl": "接管控制"
+    },
+    "banner": {
+      "notSaved": "此浏览器未保存游戏进度",
+      "download": "下载备份",
+      "corrupt": "无法读取已保存的数据，已开始新游戏。",
+      "recovered": "无法读取已保存的数据，已恢复最近的完好副本。",
+      "future": "已保存的数据来自更新版本的页面，未做任何更改。",
+      "downloadRaw": "下载已保存的数据",
+      "dismiss": "关闭"
+    },
+    "resetDialog": {
+      "body": "这将清除所有已抽号码，且无法撤销。",
+      "confirmWord": "RESET",
+      "typeToConfirm": "输入 {0} 以确认",
+      "alsoSettings": "同时将设置恢复为默认值",
+      "cancel": "取消"
+    },
+    "keys": {
+      "draw": "抽号",
+      "auto": "开始或暂停自动抽号",
+      "undo": "撤销上次抽号",
+      "fullscreen": "全屏",
+      "layout": "下一个版面",
+      "pattern": "下一个图案"
+    },
+    "panel": {
+      "close": "关闭",
+      "sound": "展示时播放提示音",
+      "advanced": "高级",
+      "scripted": "预设抽号顺序",
+      "scriptedHelp": "粘贴最多 75 个不重复的号码（1 到 75）。按顺序抽出，之后随机抽取。",
+      "sequence": "号码顺序",
+      "loadFile": "从文件载入",
+      "apply": "应用",
+      "useRandom": "使用随机顺序",
+      "scriptActive": "预设顺序已启用：{0} 个号码",
+      "scriptInvalid": "请输入 1 到 75 个不重复的 1 至 75 整数。",
+      "words": "词语",
+      "customWords": "自定义词语",
+      "loadWords": "载入词语配置（JSON）",
+      "preview": "{0} 个词语，例如 {1}",
+      "useWords": "使用这些词语",
+      "resetWords": "恢复内置词语",
+      "wordsNotSaved": "仅本次访问有效：无法保存。",
+      "invalidFile": "无法使用此文件：",
+      "backup": "备份",
+      "restore": "从备份恢复",
+      "restoreConfirm": "用此备份（已抽 {0} 次）替换当前游戏？",
+      "replace": "替换",
+      "restored": "备份已恢复",
+      "restoreFailed": "无法恢复此备份：",
+      "data": "数据",
+      "clear": "清除所有宾果数据",
+      "clearConfirm": "这将删除本页面保存的所有抽号记录、设置和自定义词语，且无法撤销。",
+      "clearNow": "全部清除"
+    },
+    "error": {
+      "title": "宾果词语文件存在问题",
+      "intro": "请修正 bingo.config.json 后重新部署。游戏尚未开始。",
+      "number": "号码",
+      "field": "字段",
+      "problem": "问题"
+    },
+    "moreControls": "显示控制项",
+    "fewerControls": "隐藏控制项"
   }
 }

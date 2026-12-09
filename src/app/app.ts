@@ -22,9 +22,9 @@ export class App {
 
   private prefetchHashIfPresent(): void {
     // Strip leading slash to get the raw path segment (the rsvpHash).
-    // Ignore the root path and the /admin route.
+    // Ignore the root path, the /admin and /bingo routes and anything nested (/bingo/create).
     const hash = window.location.pathname.replace(/^\//, '').trim();
-    if (!hash || hash === 'admin') return;
+    if (!hash || hash === 'admin' || hash === 'bingo' || hash.includes('/')) return;
     // Fire the GAS request immediately at bootstrap. GuestSearchService caches
     // the result via shareReplay, so when RsvpComponent (and Hero, GuestLetter)
     // call findByHash() after Angular finishes rendering, they subscribe to the

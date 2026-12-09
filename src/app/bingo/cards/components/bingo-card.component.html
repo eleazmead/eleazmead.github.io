@@ -1,0 +1,392 @@
+@if (design().watermarkImage) {
+  <div
+    class="watermark"
+    [style.background-image]="watermarkBackground()"
+    [style.opacity]="design().watermarkOpacity"
+    [style.left.mm]="metrics().gridX"
+    [style.top.mm]="metrics().gridY"
+    [style.width.mm]="metrics().gridWidth"
+    [style.height.mm]="metrics().gridHeight"
+  ></div>
+}
+<div class="frame"></div>
+<span class="ornament ornament--tl"></span>
+<span class="ornament ornament--tr"></span>
+<span class="ornament ornament--bl"></span>
+<span class="ornament ornament--br"></span>
+
+<header
+  class="header"
+  [style.top.mm]="metrics().pad"
+  [style.left.mm]="metrics().pad"
+  [style.right.mm]="metrics().pad"
+  [style.height.mm]="metrics().header"
+  [style.--inset-left]="insetLeft() + 'mm'"
+  [style.--inset-right]="insetRight() + 'mm'"
+>
+  <h2
+    class="title"
+    [style.font-size.mm]="titleFont()"
+    [style.font-family]="titleStyle().family"
+    [style.font-weight]="titleStyle().weight"
+    [style.font-style]="titleStyle().italic ? 'italic' : 'normal'"
+    [style.letter-spacing.em]="titleStyle().spacing"
+    [style.text-transform]="titleStyle().uppercase ? 'uppercase' : 'none'"
+    [style.padding-left.mm]="insetLeft()"
+    [style.padding-right.mm]="insetRight()"
+  >
+    {{ design().headerText }}
+  </h2>
+  @if (hasMonogram() && monogramAtTop()) {
+    <div
+      class="monogram"
+      role="img"
+      aria-hidden="true"
+      [class.monogram--right]="monogramOnRight()"
+      [style.width.mm]="monogramSize()"
+      [style.height.mm]="monogramSize()"
+      [style.background-image]="monogramBackground()"
+    ></div>
+  }
+</header>
+
+<div
+  class="grid"
+  [style.left.mm]="metrics().gridX"
+  [style.top.mm]="metrics().gridY"
+  [style.width.mm]="metrics().gridWidth"
+  [style.height.mm]="metrics().gridHeight"
+>
+  <div class="letters" [style.height.mm]="metrics().letterRow">
+    @for (letter of letters(); track $index) {
+      <span class="letter" [style.font-size.mm]="letterFont()">{{ letter }}</span>
+    }
+  </div>
+  <div class="cells" [style.height.mm]="metrics().cell * 5">
+    @for (cell of cellViews(); track cell.key) {
+      <div
+        class="cell"
+        [class.cell--free]="cell.free"
+        [class.cell--number-only]="design().cellContent === 'number'"
+        [class.cell--tap]="interactive()"
+        [attr.role]="interactive() ? 'button' : null"
+        [attr.tabindex]="interactive() ? 0 : null"
+        [attr.aria-label]="interactive() ? cellLabel(cell) : null"
+        [attr.aria-pressed]="interactive() ? markedCells().has(cell.key) : null"
+        (click)="tap(cell.key)"
+        (keydown.enter)="tap(cell.key, $event)"
+        (keydown.space)="tap(cell.key, $event)"
+        [style.width.mm]="metrics().cell"
+        [style.height.mm]="metrics().cell"
+      >
+        @if (cell.free) {
+          <span class="free" [style.font-size.mm]="freeFont()">{{ design().freeText }}</span>
+        } @else {
+          @if (design().cellContent !== 'word') {
+            <span class="number" [style.font-size.mm]="numberFont()">{{ cell.number }}</span>
+          }
+          @if (design().cellContent !== 'number') {
+            <span class="word" [style.font-size.mm]="wordFont(cell.word)">{{ cell.word }}</span>
+          }
+        }
+      </div>
+    }
+  </div>
+</div>
+
+@if (markViews().length) {
+  <div class="marks" [style.--cell]="metrics().cell + 'mm'">
+    @for (m of markViews(); track m.index) {
+      <span
+        class="mark"
+        [class.mark--fresh]="m.fresh"
+        [style.left.mm]="m.pressX"
+        [style.top.mm]="m.pressY"
+        [style.width.mm]="metrics().cell * 0.8"
+        [style.height.mm]="metrics().cell * 0.8"
+        [style.transform]="m.transform"
+        [style.color]="m.color"
+        [style.opacity]="m.ink"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- Rough edge, then patchy ink: a rubber stamp never prints a clean shape. -->
+            <filter [attr.id]="uid + m.index" x="-15%" y="-15%" width="130%" height="130%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.16 0.2"
+                numOctaves="2"
+                [attr.seed]="m.seed"
+                result="wobble"
+              />
+              <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" result="rough" />
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.6"
+                numOctaves="2"
+                [attr.seed]="m.seed + 11"
+                result="grain"
+              />
+              <feColorMatrix
+                in="grain"
+                type="matrix"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.9"
+                result="patch"
+              />
+              <feComposite in="rough" in2="patch" operator="in" />
+            </filter>
+          </defs>
+          <g [attr.filter]="'url(#' + uid + m.index + ')'">
+            @if (m.icon.stroke) {
+              <path
+                [attr.d]="m.icon.d"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            } @else {
+              <path [attr.d]="m.icon.d" fill="currentColor" />
+            }
+          </g>
+        </svg>
+      </span>
+      @if (m.fresh) {
+        <span
+          class="impact"
+          aria-hidden="true"
+          [style.left.mm]="m.pressX"
+          [style.top.mm]="m.pressY"
+          [style.color]="m.color"
+        ></span>
+        <span class="tool" aria-hidden="true" [style.left.mm]="m.pressX" [style.top.mm]="m.pressY">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <defs>
+              <!-- Wood: stretched noise warped by a slow wobble, mapped to browns. -->
+              <filter
+                [attr.id]="uid + 'wood' + m.index"
+                x="0"
+                y="0"
+                width="100%"
+                height="100%"
+                color-interpolation-filters="sRGB"
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.035 0.55"
+                  numOctaves="3"
+                  seed="4"
+                  result="grain"
+                />
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.06 0.04"
+                  numOctaves="2"
+                  seed="9"
+                  result="wobble"
+                />
+                <feDisplacementMap
+                  in="grain"
+                  in2="wobble"
+                  scale="9"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                  result="warped"
+                />
+                <feColorMatrix
+                  in="warped"
+                  type="matrix"
+                  values="0.5 0 0 0 0.42  0.52 0 0 0 0.25  0.42 0 0 0 0.13  0 0 0 0 1"
+                  result="brown"
+                />
+                <feComposite in="brown" in2="SourceAlpha" operator="in" />
+              </filter>
+              <radialGradient [attr.id]="uid + 'light' + m.index" cx="34%" cy="28%" r="80%">
+                <stop offset="0" stop-color="#fff" stop-opacity="0.5" />
+                <stop offset="0.45" stop-color="#fff" stop-opacity="0" />
+                <stop offset="0.8" stop-color="#2a170a" stop-opacity="0.18" />
+                <stop offset="1" stop-color="#1c0e05" stop-opacity="0.55" />
+              </radialGradient>
+              <linearGradient [attr.id]="uid + 'metal' + m.index" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f1ede7" />
+                <stop offset="0.5" stop-color="#9c958c" />
+                <stop offset="1" stop-color="#d9d3cb" />
+              </linearGradient>
+              <!-- The selected stamp's shape, reused to carve it into the knob. -->
+              <g [attr.id]="uid + 'icon' + m.index">
+                @if (m.icon.stroke) {
+                  <path
+                    [attr.d]="m.icon.d"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                } @else {
+                  <path [attr.d]="m.icon.d" fill="currentColor" />
+                }
+              </g>
+              <mask
+                [attr.id]="uid + 'cut' + m.index"
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="40"
+                height="40"
+              >
+                <use
+                  [attr.href]="'#' + uid + 'icon' + m.index"
+                  color="#fff"
+                  transform="translate(20 20) scale(0.82) translate(-12 -12)"
+                />
+              </mask>
+            </defs>
+
+            <!-- Seen from above, as the player holds it: rubber rim, metal ring, turned wooden knob. -->
+            <circle cx="20" cy="20" r="19.4" [attr.fill]="m.color" />
+            <circle
+              cx="20"
+              cy="20"
+              r="19.4"
+              [attr.fill]="'url(#' + uid + 'light' + m.index + ')'"
+              fill-opacity="0.35"
+            />
+            <circle
+              cx="20"
+              cy="20"
+              r="16.6"
+              [attr.fill]="'url(#' + uid + 'metal' + m.index + ')'"
+            />
+            <circle cx="20" cy="20" r="15.2" fill="#4a3426" />
+            <circle
+              cx="20"
+              cy="20"
+              r="14.6"
+              fill="#8a6446"
+              [attr.filter]="'url(#' + uid + 'wood' + m.index + ')'"
+            />
+            <!-- Lathe grooves -->
+            <circle
+              cx="20"
+              cy="20"
+              r="13.2"
+              fill="none"
+              stroke="#3a2415"
+              stroke-opacity="0.55"
+              stroke-width="0.55"
+            />
+            <circle
+              cx="20"
+              cy="20"
+              r="12.65"
+              fill="none"
+              stroke="#f3dcc0"
+              stroke-opacity="0.4"
+              stroke-width="0.4"
+            />
+            <circle
+              cx="20"
+              cy="20"
+              r="11.4"
+              fill="none"
+              stroke="#3a2415"
+              stroke-opacity="0.4"
+              stroke-width="0.45"
+            />
+            <!-- Carved stamp shape: a light lip along the lower edge, a dark floor, a shadow cast by the upper edge. -->
+            <g transform="translate(0.55 0.55)">
+              <use
+                [attr.href]="'#' + uid + 'icon' + m.index"
+                color="#f6e2c8"
+                opacity="0.7"
+                transform="translate(20 20) scale(0.82) translate(-12 -12)"
+              />
+            </g>
+            <g [attr.mask]="'url(#' + uid + 'cut' + m.index + ')'">
+              <rect x="0" y="0" width="40" height="40" fill="#35200f" />
+              <rect
+                x="0"
+                y="0"
+                width="40"
+                height="40"
+                fill="#5b3d26"
+                transform="translate(0.7 0.8)"
+              />
+              <rect
+                x="0"
+                y="0"
+                width="40"
+                height="40"
+                fill="#6a4a31"
+                transform="translate(1.1 1.2)"
+                opacity="0.55"
+              />
+            </g>
+            <circle
+              cx="20"
+              cy="20"
+              r="14.6"
+              [attr.fill]="'url(#' + uid + 'light' + m.index + ')'"
+            />
+            <ellipse
+              cx="14.2"
+              cy="12.6"
+              rx="4.6"
+              ry="2"
+              fill="#fff"
+              fill-opacity="0.35"
+              transform="rotate(-38 14.2 12.6)"
+            />
+          </svg>
+        </span>
+      }
+    }
+  </div>
+}
+
+<footer
+  class="footer"
+  [class.footer--plain]="!design().qrEnabled"
+  [style.left.mm]="footerBox().side"
+  [style.right.mm]="footerBox().side"
+  [style.bottom.mm]="footerBox().bottom"
+  [style.height.mm]="footerBox().size"
+  [style.font-size.mm]="footerFont()"
+>
+  @if (hasMonogram() && !monogramAtTop() && !monogramOnRight()) {
+    <div
+      class="monogram monogram--foot"
+      role="img"
+      aria-hidden="true"
+      [style.width.mm]="monogramSize()"
+      [style.height.mm]="monogramSize()"
+      [style.background-image]="monogramBackground()"
+    ></div>
+  }
+  <div class="footer__lines">
+    <span class="footer__text">{{ design().footerText }}</span>
+    <span class="serial">{{ serial() }}</span>
+  </div>
+  @if (hasMonogram() && !monogramAtTop() && monogramOnRight()) {
+    <div
+      class="monogram monogram--foot"
+      role="img"
+      aria-hidden="true"
+      [style.width.mm]="monogramSize()"
+      [style.height.mm]="monogramSize()"
+      [style.background-image]="monogramBackground()"
+    ></div>
+  }
+  @if (design().qrEnabled) {
+    <div
+      class="qr"
+      role="img"
+      [attr.aria-label]="serial()"
+      [style.width.mm]="qr().size"
+      [style.height.mm]="qr().size"
+      [style.background-image]="qrBackground()"
+    ></div>
+  }
+</footer>

@@ -11,6 +11,14 @@
  * 4. Copy the Web App URL and paste it into:
  *    src/app/config/sheets.config.ts → gasWebAppUrl
  *
+ * BINGO CARD SERIALS (src/app/bingo/cards): the secret behind the serial numbers is created
+ * automatically in Script Properties the first time it is needed (BINGO_SERIAL_SECRET, plus
+ * ADMIN_SESSION_SECRET for the admin session token). Deploy a NEW version after pulling these actions:
+ *   verifyAdmin        - now also returns a signed 8 hour session token
+ *   issueBingoSerials  - admin token required; returns signed serials for a new batch
+ *   verifyBingoSerial  - open to everyone; says whether a serial was issued here
+ * Never change or delete BINGO_SERIAL_SECRET after cards are printed: every serial stops verifying.
+ *
  * HOW TO UPDATE:
  * 1. Edit this file in the repo
  * 2. Copy the updated contents into the Apps Script editor
@@ -39,6 +47,9 @@
  *   S (19) - UserAgent       (written by trackAccess)
  *   T (20) - ImageUrl        (public image link for the Guest Letter polaroid; blank = no photo)
  *   U (21) - ImageCaption    (short polaroid caption; blank = no caption)
+ *   V (22) - International   (1 = overseas guest, 0 or blank = local; read by the website only,
+ *                            to show or hide the Where To Stay section, the travel note and
+ *                            which gift QR code is offered. Nothing in this script uses it)
  *
  * LOG COLUMN MAPPING (Log tab):
  *   A (1) - id
@@ -50,7 +61,10 @@
 
 // Bumped to v2 when ImageUrl/ImageCaption (columns T/U) were added, so entries cached
 // before those columns existed are never served. The cache stores whole sheet rows
-// (getDataRange), so new columns flow through with no other change.
+// (getDataRange), so new columns flow through with no other change. The International
+// column (V) came after v2: a row cached before it existed is short, the website reads a
+// missing column as blank (local), and the cache lapses within 30 minutes, so no bump was
+// needed. Bump the suffix again if a column ever has to be seen immediately.
 const CACHE_KEY = 'guestList_v2';
 const RSVP_DEADLINE_CACHE_KEY = 'rsvpDeadline_v1';
 const ADMIN_HASH_CACHE_KEY = 'adminPasswordHash_v1';
@@ -172,6 +186,118 @@ function onOpen() {
     .addItem('Set admin password', 'setupAdminPasswordHash')
     .addItem('Set RSVP deadline', 'setupRsvpDeadline')
     .addToUi();
+}
+
+// ---------------------------------------------------------------------------
+// Bingo card serials and admin session tokens
+//
+// A card serial is EM + BATCH(4) + FREE(1) + SEQ(4) + MAC(8), all Crockford base32 characters
+// (digits for SEQ). MAC is the first 40 bits of HMAC-SHA256(BINGO_SERIAL_SECRET, BATCH+FREE+SEQ).
+// The secret lives only in Script Properties, so only this script can issue a serial that
+// verifies. It is created automatically the first time it is needed.
+// ---------------------------------------------------------------------------
+const BINGO_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const BINGO_PREFIX = 'EM';
+const BINGO_MAX_COUNT = 300;
+const ADMIN_TOKEN_TTL_MS = 8 * 60 * 60 * 1000;
+
+function getOrCreateSecret(propertyName) {
+  const props = PropertiesService.getScriptProperties();
+  let value = props.getProperty(propertyName);
+  if (!value) {
+    value = Utilities.getUuid() + Utilities.getUuid() + Utilities.getUuid();
+    props.setProperty(propertyName, value);
+  }
+  return value;
+}
+
+function bytesToHex(bytes) {
+  return bytes.map((b) => (b < 0 ? b + 256 : b).toString(16).padStart(2, '0')).join('');
+}
+
+function hmacBytes(message, key) {
+  return Utilities.computeHmacSha256Signature(message, key);
+}
+
+/** First 40 bits of the signature as 8 base32 characters. */
+function bingoMac(payload) {
+  const bytes = hmacBytes(payload, getOrCreateSecret('BINGO_SERIAL_SECRET')).slice(0, 5);
+  let bits = 0;
+  let value = 0;
+  let out = '';
+  for (let i = 0; i < bytes.length; i++) {
+    value = (value << 8) | (bytes[i] & 0xff);
+    bits += 8;
+    while (bits >= 5) {
+      out += BINGO_ALPHABET[(value >>> (bits - 5)) & 31];
+      bits -= 5;
+    }
+  }
+  return out;
+}
+
+function constantTimeEquals(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+/** A login proof: HMAC of the expiry, keyed by a secret plus the current password hash. */
+function adminToken(expiresAt) {
+  const key = getOrCreateSecret('ADMIN_SESSION_SECRET') + ':' + getAdminPasswordHashCached();
+  return bytesToHex(hmacBytes('admin:' + expiresAt, key));
+}
+
+function isValidAdminToken(token, expiresAt) {
+  if (!token || !expiresAt || Number(expiresAt) < Date.now()) return false;
+  return constantTimeEquals(String(token), adminToken(Number(expiresAt)));
+}
+
+function randomBatchCode() {
+  let code = '';
+  for (let i = 0; i < 4; i++) code += BINGO_ALPHABET[Math.floor(Math.random() * 32)];
+  return code;
+}
+
+/** Reserves a batch code nobody has used, remembering it so two batches never share one. */
+function reserveBatchCode() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const used = (props.getProperty('BINGO_BATCHES') || '').split(',').filter(Boolean);
+    let code = randomBatchCode();
+    for (let i = 0; i < 50 && used.indexOf(code) !== -1; i++) code = randomBatchCode();
+    if (used.indexOf(code) !== -1) throw new Error('batch_codes_exhausted');
+    used.push(code);
+    props.setProperty('BINGO_BATCHES', used.join(','));
+    return code;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function issueBingoSerials(count, free) {
+  const batch = reserveBatchCode();
+  const serials = [];
+  for (let seq = 1; seq <= count; seq++) {
+    const payload = batch + BINGO_ALPHABET[free] + String(seq).padStart(4, '0');
+    serials.push(BINGO_PREFIX + payload + bingoMac(payload));
+  }
+  return { batch: batch, serials: serials };
+}
+
+function verifyBingoSerial(serial) {
+  const normalized = String(serial || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (normalized.length !== 19 || normalized.indexOf(BINGO_PREFIX) !== 0) return false;
+  const payload = normalized.slice(2, 11);
+  for (let i = 0; i < payload.length; i++) {
+    if (BINGO_ALPHABET.indexOf(payload[i]) === -1) return false;
+  }
+  if (!/^[0-9]{4}$/.test(payload.slice(5))) return false;
+  if (BINGO_ALPHABET.indexOf(payload[4]) > 24) return false;
+  return constantTimeEquals(normalized.slice(11), bingoMac(payload));
 }
 
 /**
@@ -316,9 +442,39 @@ function doPost(e) {
     if (payload.action === 'verifyAdmin') {
       const stored = getAdminPasswordHashCached();
       const authorized = stored !== null && stored === payload.passwordHash;
-      return ContentService.createTextOutput(JSON.stringify({ authorized })).setMimeType(
+      const result = { authorized: authorized };
+      if (authorized) {
+        result.expiresAt = Date.now() + ADMIN_TOKEN_TTL_MS;
+        result.token = adminToken(result.expiresAt);
+      }
+      return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(
         ContentService.MimeType.JSON,
       );
+    }
+
+    if (payload.action === 'issueBingoSerials') {
+      const count = Number(payload.count);
+      const free = Number(payload.free);
+      if (!isValidAdminToken(payload.token, payload.expiresAt)) {
+        return ContentService.createTextOutput(JSON.stringify({ status: 'unauthorized' })).setMimeType(
+          ContentService.MimeType.JSON,
+        );
+      }
+      if (!(count >= 1 && count <= BINGO_MAX_COUNT) || !(free >= 0 && free <= 24) || count % 1 || free % 1) {
+        return ContentService.createTextOutput(JSON.stringify({ status: 'bad_request' })).setMimeType(
+          ContentService.MimeType.JSON,
+        );
+      }
+      const issued = issueBingoSerials(count, free);
+      return ContentService.createTextOutput(
+        JSON.stringify({ status: 'ok', batch: issued.batch, serials: issued.serials }),
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (payload.action === 'verifyBingoSerial') {
+      return ContentService.createTextOutput(
+        JSON.stringify({ valid: verifyBingoSerial(payload.serial) }),
+      ).setMimeType(ContentService.MimeType.JSON);
     }
 
     if (payload.action === 'trackAccess') {

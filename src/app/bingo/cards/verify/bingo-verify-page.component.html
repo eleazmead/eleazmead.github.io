@@ -1,0 +1,123 @@
+<main class="verify">
+  <h1 class="verify__title">{{ 'bingoCards.verify.title' | translate }}</h1>
+  <p class="verify__sub">{{ 'bingoCards.verify.subtitle' | translate }}</p>
+
+  <form class="verify__form" (submit)="$event.preventDefault(); submit()">
+    <label class="verify__label" for="serial">{{
+      'bingoCards.verify.serialLabel' | translate
+    }}</label>
+    <div class="verify__row">
+      <input
+        id="serial"
+        class="verify__input"
+        type="text"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        placeholder="EM-XXXX-XXXXX-XXXX-XXXX"
+        [value]="input()"
+        (input)="onInput($any($event.target).value)"
+      />
+      <button class="verify__btn" type="submit" [disabled]="state() === 'checking'">
+        {{
+          (state() === 'checking' ? 'bingoCards.verify.checking' : 'bingoCards.verify.check')
+            | translate
+        }}
+      </button>
+    </div>
+  </form>
+
+  <div class="verify__result" aria-live="polite">
+    @switch (state()) {
+      @case ('valid') {
+        <p class="verify__badge verify__badge--ok">
+          {{ 'bingoCards.verify.valid.title' | translate }}
+        </p>
+        <p>{{ 'bingoCards.verify.valid.body' | translate }}</p>
+      }
+      @case ('sample') {
+        <p class="verify__badge verify__badge--warn">
+          {{ 'bingoCards.verify.sample.title' | translate }}
+        </p>
+        <p>{{ 'bingoCards.verify.sample.body' | translate }}</p>
+      }
+      @case ('invalid') {
+        <p class="verify__badge verify__badge--bad">
+          {{ 'bingoCards.verify.invalid.title' | translate }}
+        </p>
+        <p>{{ 'bingoCards.verify.invalid.body' | translate }}</p>
+      }
+      @case ('malformed') {
+        <p class="verify__badge verify__badge--bad">
+          {{ 'bingoCards.verify.malformed.title' | translate }}
+        </p>
+        <p>{{ 'bingoCards.verify.malformed.body' | translate }}</p>
+      }
+      @case ('unavailable') {
+        <p class="verify__badge verify__badge--warn">
+          {{ 'bingoCards.verify.unavailable.title' | translate }}
+        </p>
+        <p>{{ 'bingoCards.verify.unavailable.body' | translate }}</p>
+      }
+      @case ('checking') {
+        <p class="verify__hint">{{ 'bingoCards.verify.checking' | translate }}</p>
+      }
+    }
+    @if (parts(); as card) {
+      <dl class="verify__facts">
+        <div>
+          <dt>{{ 'bingoCards.verify.serial' | translate }}</dt>
+          <dd>{{ serialText() }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'bingoCards.verify.batch' | translate }}</dt>
+          <dd>{{ card.batch }}</dd>
+        </div>
+        <div>
+          <dt>{{ 'bingoCards.verify.cardNumber' | translate }}</dt>
+          <dd>{{ card.seq }}</dd>
+        </div>
+      </dl>
+      <p class="verify__hint">{{ 'bingoCards.verify.compare' | translate }}</p>
+      <p class="verify__alert" role="note">{{ 'bingoCards.verify.layoutNote' | translate }}</p>
+      <button type="button" class="verify__play" (click)="playing.set(true)">
+        {{
+          (playedMarks().length ? 'bingoCards.play.continue' : 'bingoCards.play.button') | translate
+        }}
+      </button>
+      <app-bingo-scaled
+        #previewCard
+        class="verify__scaled"
+        [class.verify__scaled--lifted]="lifted()"
+        [widthMm]="cardSize.width"
+        [heightMm]="cardSize.height"
+        [scale]="cardScale()"
+      >
+        <app-bingo-card
+          class="verify__card"
+          [design]="design()"
+          [width]="cardSize.width"
+          [height]="cardSize.height"
+          [cells]="cells()"
+          [serial]="serialText()"
+          [letters]="letters()"
+          [wordOf]="wordOf()"
+          [marks]="playedMarks()"
+        />
+      </app-bingo-scaled>
+    }
+  </div>
+
+  @if (playing() && parts()) {
+    <app-bingo-play
+      [design]="design()"
+      [cells]="cells()"
+      [serial]="serialText()"
+      [letters]="letters()"
+      [wordOf]="wordOf()"
+      [originRect]="cardRect"
+      (lifted)="lifted.set(true)"
+      (closed)="closePlay()"
+    />
+  }
+</main>
